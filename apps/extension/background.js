@@ -1,18 +1,24 @@
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === "BUGLOOM_START") {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const tabId = tabs[0]?.id;
-      if (!tabId) return;
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const tabId = tabs[0]?.id;
+    if (!tabId) return;
+
+    if (msg.type === "BUGLOOM_START") {
+      chrome.scripting.executeScript({
+        target: { tabId },
+        files: ["content.js"],
+      });
+    } else if (msg.type === "BUGLOOM_STOP") {
       chrome.scripting.executeScript({
         target: { tabId },
         func: (endpoint, sdkKey) => {
-          console.info("[Bugloom Companion] Capture armed for", window.location.href, {
-            endpoint,
-            hasKey: Boolean(sdkKey),
-          });
+          if (typeof window.__bugloomExtFlush === "function") {
+            return window.__bugloomExtFlush(endpoint, sdkKey);
+          }
+          return { sent: 0 };
         },
         args: [msg.endpoint, msg.sdkKey],
       });
-    });
-  }
+    }
+  });
 });
