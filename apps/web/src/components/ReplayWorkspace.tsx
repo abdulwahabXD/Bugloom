@@ -1,0 +1,703 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import type { BugloomEventEnvelope } from "@bugloom/event-schema";
+import { buildReplayTimeline, findAdjacentErrorMarker } from "@bugloom/replay-engine";
+import { formatDuration } from "@bugloom/shared";
+import {
+  Badge,
+  Brackets,
+  Button,
+  Panel,
+  SelectionHop,
+  SquareFill,
+  ToSent,
+  TracingLine,
+} from "@bugloom/ui";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Globe,
+  Pause,
+  Play,
+  Share2,
+  ShieldCheck,
+  Terminal,
+  WifiOff,
+} from "lucide-react";
+
+type WorkspaceTab = "timeline" | "console" | "network" | "environment" | "investigation";
+
+interface ReplayWorkspaceProps {
+  sessionId: string;
+  projectId?: string;
+  events: BugloomEventEnvelope[];
+  isSyntheticDemo?: boolean;
+  readOnly?: boolean;
+  initialInvestigation?: {
+    id?: string;
+    title: string;
+    notes: string;
+    resolutionSummary: string;
+    externalRef?: string;
+    status: "open" | "investigating" | "resolved" | "ignored";
+  };
+}
+
+interface SerializedNode {
+  type: number;
+  tagName?: string;
+  textContent?: string;
+  attributes?: Record<string, string>;
+  childNodes?: SerializedNode[];
+}
+
+function serializeRrwebNodeToHtml(node: SerializedNode): string {
+  if (!node) return "";
+  if (node.type === 3) {
+    return (node.textContent ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+  if (node.type === 0) {
+    return (node.childNodes ?? []).map(serializeRrwebNodeToHtml).join("");
+  }
+  if (node.type === 1) {
+    return "<!DOCTYPE html>";
+  }
+  if (node.type === 2 && node.tagName) {
+    const tag = node.tagName.toLowerCase();
+    // Defense-in-depth: strip script tags and inline event handlers
+    if (tag === "script") return "";
+    const attrs = Object.entries(node.attributes ?? {})
+      .filter(([k]) => !k.toLowerCase().startsWith("on"))
+      .map(([k, v]) => `${k}="${String(v).replace(/"/g, "&quot;")}"`)
+      .join(" ");
+    const open = attrs ? `<${tag} ${attrs}>` : `<${tag}>`;
+    if (["input", "img", "br", "hr", "meta", "link"].includes(tag)) {
+      return open;
+    }
+    const children = (node.childNodes ?? []).map(serializeRrwebNodeToHtml).join("");
+    return `${open}${children}</${tag}>`;
+  }
+  return "";
+}
+
+export function ReplayWorkspace({
+  sessionId,
+  projectId,
+  events,
+  isSyntheticDemo = false,
+  readOnly = false,
+  initialInvestigation,
+}: ReplayWorkspaceProps) {
+  const timeline = useMemo(() => buildReplayTimeline(events), [events]);
+
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<0.5 | 1 | 2 | 4>(1);
+  const [offsetMs, setOffsetMs] = useState(0);
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>("timeline");
+  const [consoleFilter, setConsoleFilter] = useState<"all" | "error" | "warn" | "info">("all");
+
+  // Investigation form state
+  const [invId, setInvId] = useState(initialInvestigation?.id ?? "");
+  const [invTitle, setInvTitle] = useState(
+    initialInvestigation?.title ?? `Investigation for ${sessionId}`
+  );
+  const [invNotes, setInvNotes] = useState(initialInvestigation?.notes ?? "");
+  const [invResolution, setInvResolution] = useState(
+    initialInvestigation?.resolutionSummary ?? ""
+  );
+  const [invStatus, setInvStatus] = useState<"open" | "investigating" | "resolved" | "ignored">(
+    initialInvestigation?.status ?? "investigating"
+  );
+  const [savingInv, setSavingInv] = useState(false);
+  const [savedFeedback, setSavedFeedback] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    if (!playing) {
+      if (timerRef.current) clearInterval(timerRef.current);
+      return;
+    }
+    timerRef.current = setInterval(() => {
+      setOffsetMs((prev) => {
+        const next = prev + 80 * speed;
+        if (next >= timeline.durationMs) {
+          setPlaying(false);
+          return timeline.durationMs;
+        }
+        return next;
+      });
+    }, 80);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [playing, speed, timeline.durationMs]);
+
+  const snapshotHtml = useMemo(() => {
+    const snap = timeline.events.find((e) => e.type === "dom.snapshot");
+    if (!snap) return "";
+    const payload = snap.payload as { data?: { node?: SerializedNode } };
+    if (!payload?.data?.node) return "";
+    return serializeRrwebNodeToHtml(payload.data.node);
+  }, [timeline.events]);
+
+  const sessionMeta = useMemo(() => {
+    const meta = timeline.events.find((e) => e.type === "session.meta");
+    return (meta?.payload ?? {}) as {
+      userAgent?: string;
+      viewport?: { width?: number; height?: number };
+      locale?: string;
+      timezone?: string;
+      environment?: string;
+      release?: string;
+      sdkVersion?: string;
+    };
+  }, [timeline.events]);
+
+  const consoleEvents = useMemo(
+    () =>
+      timeline.events.filter((e) => {
+        if (e.type !== "console") return false;
+        if (consoleFilter === "all") return true;
+        return (e.payload as { level?: string })?.level === consoleFilter;
+      }),
+    [timeline.events, consoleFilter]
+  );
+
+  const networkEvents = useMemo(
+    () => timeline.events.filter((e) => e.type === "network.request"),
+    [timeline.events]
+  );
+
+  const activeMarker = useMemo(() => {
+    let latest = timeline.markers[0] ?? null;
+    for (const marker of timeline.markers) {
+      if (marker.offsetMs <= offsetMs) {
+        latest = marker;
+      }
+    }
+    return latest;
+  }, [timeline.markers, offsetMs]);
+
+  const progress = timeline.durationMs > 0 ? offsetMs / timeline.durationMs : 0;
+
+  const jumpError = (dir: "next" | "prev") => {
+    const target = findAdjacentErrorMarker(timeline.markers, offsetMs, dir);
+    if (target) {
+      setPlaying(false);
+      setOffsetMs(target.offsetMs);
+    }
+  };
+
+  const handleSaveInvestigation = async () => {
+    if (!projectId || readOnly) return;
+    setSavingInv(true);
+    try {
+      const res = await fetch(`/api/projects/${projectId}/investigations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          title: invTitle,
+          notes: invNotes,
+          resolutionSummary: invResolution,
+          status: invStatus,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { investigation?: { id: string } };
+        if (data.investigation?.id) setInvId(data.investigation.id);
+        setSavedFeedback(true);
+        setTimeout(() => setSavedFeedback(false), 2000);
+      }
+    } finally {
+      setSavingInv(false);
+    }
+  };
+
+  const handleCreateShareLink = async () => {
+    if (!projectId || !invId || readOnly) return;
+    const res = await fetch(`/api/projects/${projectId}/share`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ investigationId: invId, expiresInHours: 72 }),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { shareLink?: { token: string } };
+      if (data.shareLink?.token) {
+        const fullUrl = `${window.location.origin}/share/${data.shareLink.token}`;
+        setShareUrl(fullUrl);
+        await navigator.clipboard?.writeText(fullUrl).catch(() => undefined);
+        setCopiedShare(true);
+        setTimeout(() => setCopiedShare(false), 2400);
+      }
+    }
+  };
+
+  const tabs: Array<{ id: WorkspaceTab; label: string; count?: number }> = [
+    { id: "timeline", label: "Timeline", count: timeline.markers.length },
+    { id: "console", label: "Console", count: consoleEvents.length },
+    { id: "network", label: "Network", count: networkEvents.length },
+    { id: "environment", label: "Environment" },
+    { id: "investigation", label: "Investigation" },
+  ];
+
+  return (
+    <Panel className="overflow-hidden">
+      {/* Top Workspace Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <SquareFill active={playing} />
+          <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
+            {sessionId}
+          </span>
+          {isSyntheticDemo && <Badge tone="ice">SYNTHETIC DEMO</Badge>}
+          <Badge tone="ok">
+            <ShieldCheck className="h-3 w-3" />
+            Sandboxed DOM (scripts disabled)
+          </Badge>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs text-[var(--text-secondary)]">
+            {formatDuration(offsetMs)} / {formatDuration(timeline.durationMs)}
+          </span>
+        </div>
+      </div>
+
+      {/* Main Split: Replay Viewport + Synchronized Inspector */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Sandboxed Viewport & Timeline Controls */}
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] flex flex-col">
+          <div className="relative bg-[var(--bg-subtle)] p-4 sm:p-5 flex-1 min-h-[300px] flex flex-col justify-center">
+            {snapshotHtml ? (
+              <div className="relative mx-auto w-full overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-white shadow-[var(--shadow-panel)]">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-mono text-slate-500">
+                  <span className="truncate">
+                    {timeline.events[0]?.url || "https://recorded-session.local"}
+                  </span>
+                  <span>
+                    {sessionMeta.viewport?.width ?? 1280}×{sessionMeta.viewport?.height ?? 720}
+                  </span>
+                </div>
+                <iframe
+                  title={`Session replay ${sessionId}`}
+                  sandbox="allow-same-origin"
+                  srcDoc={snapshotHtml}
+                  className="h-[290px] w-full border-0 bg-white"
+                />
+                {activeMarker && (
+                  <div className="border-t border-slate-200 bg-slate-50 px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+                    <span className="text-slate-700 truncate">
+                      Event @{formatDuration(activeMarker.offsetMs)}:{" "}
+                      <strong>{activeMarker.label}</strong>{" "}
+                      {activeMarker.detail ? `— ${activeMarker.detail}` : ""}
+                    </span>
+                    <Badge tone={activeMarker.kind === "error" || activeMarker.kind === "network_error" ? "error" : "neutral"}>
+                      {activeMarker.kind}
+                    </Badge>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex h-[280px] flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--border-strong)] p-6 text-center">
+                <p className="text-sm font-medium text-[var(--text-primary)]">
+                  No DOM snapshot recorded in this session
+                </p>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Bugloom never invents missing browser states. Inspect recorded timeline, console, and network events on the right.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Playback Controls & Interactive Timeline */}
+          <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:p-4 space-y-3">
+            <TracingLine progress={progress} />
+
+            {/* Marker Scrubber */}
+            <div className="relative h-6 w-full rounded-[4px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex items-center px-2">
+              <input
+                type="range"
+                aria-label="Replay timeline scrubber"
+                min={0}
+                max={Math.max(1, timeline.durationMs)}
+                value={offsetMs}
+                onChange={(e) => {
+                  setPlaying(false);
+                  setOffsetMs(Number(e.target.value));
+                }}
+                className="w-full accent-[var(--accent-coral)] cursor-pointer"
+              />
+              {timeline.markers.map((marker) => {
+                const leftPct =
+                  timeline.durationMs > 0 ? (marker.offsetMs / timeline.durationMs) * 100 : 0;
+                const isError =
+                  marker.kind === "error" ||
+                  marker.kind === "network_error" ||
+                  marker.kind === "console_error";
+                return (
+                  <button
+                    key={marker.id}
+                    type="button"
+                    title={`${marker.label} (${formatDuration(marker.offsetMs)})`}
+                    onClick={() => {
+                      setPlaying(false);
+                      setOffsetMs(marker.offsetMs);
+                    }}
+                    style={{ left: `calc(${Math.min(97, Math.max(2, leftPct))}%)` }}
+                    className={`absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-white cursor-pointer ${
+                      isError ? "bg-[var(--accent-coral)]" : "bg-[var(--text-primary)]/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Button
+                  size="sm"
+                  variant="primary"
+                  onClick={() => {
+                    if (offsetMs >= timeline.durationMs) setOffsetMs(0);
+                    setPlaying((p) => !p);
+                  }}
+                >
+                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  <span>{playing ? "Pause" : "Play"}</span>
+                </Button>
+
+                {([0.5, 1, 2, 4] as const).map((rate) => (
+                  <button
+                    key={rate}
+                    type="button"
+                    onClick={() => setSpeed(rate)}
+                    className={`h-8 px-2 rounded-[4px] font-mono text-xs border cursor-pointer ${
+                      speed === rate
+                        ? "border-[var(--accent-coral)] bg-[var(--accent-coral-soft)] text-[var(--accent-coral)] font-semibold"
+                        : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {rate}x
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <Button size="sm" variant="secondary" onClick={() => jumpError("prev")}>
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <span>Prev Error</span>
+                </Button>
+                <Button size="sm" variant="secondary" onClick={() => jumpError("next")}>
+                  <span>Next Error</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Synchronized Inspector Tabs */}
+        <div className="lg:col-span-5 flex flex-col min-h-[420px]">
+          <div
+            role="tablist"
+            aria-label="Investigation panels"
+            className="flex items-center gap-1 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1.5"
+          >
+            {tabs.map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={selected}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
+                    selected
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {selected && <SelectionHop layoutId="inspector-tabs" />}
+                  <span>{tab.label}</span>
+                  {tab.count !== undefined && (
+                    <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 max-h-[380px]">
+            {activeTab === "timeline" && (
+              <div className="space-y-1.5">
+                {timeline.sequenceGaps.length > 0 && (
+                  <div className="rounded-[4px] border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--status-warn)]">
+                    Recorded evidence notice: {timeline.sequenceGaps.length} sequence gap(s) detected in stream.
+                  </div>
+                )}
+                {timeline.markers.map((marker) => {
+                  const isActive = activeMarker?.id === marker.id;
+                  const isErr =
+                    marker.kind === "error" ||
+                    marker.kind === "network_error" ||
+                    marker.kind === "console_error";
+                  return (
+                    <button
+                      key={marker.id}
+                      type="button"
+                      onClick={() => {
+                        setPlaying(false);
+                        setOffsetMs(marker.offsetMs);
+                      }}
+                      className={`w-full text-left rounded-[4px] border px-3 py-2 transition-colors cursor-pointer ${
+                        isActive
+                          ? "border-[var(--accent-coral)] bg-[var(--accent-coral-soft)]"
+                          : "border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <Brackets active={isActive}>
+                          <span className="text-xs font-medium text-[var(--text-primary)]">
+                            {marker.label}
+                          </span>
+                        </Brackets>
+                        <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                          +{formatDuration(marker.offsetMs)}
+                        </span>
+                      </div>
+                      {marker.detail && (
+                        <p
+                          className={`mt-1 font-mono text-[11px] truncate ${
+                            isErr ? "text-[var(--status-error)]" : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {marker.detail}
+                        </p>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {activeTab === "console" && (
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  {(["all", "error", "warn", "info"] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setConsoleFilter(lvl)}
+                      className={`px-2 py-1 rounded-[4px] font-mono text-[11px] border cursor-pointer ${
+                        consoleFilter === lvl
+                          ? "border-[var(--text-primary)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+                          : "border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      {lvl}
+                    </button>
+                  ))}
+                </div>
+                {consoleEvents.length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)] py-6 text-center">
+                    No console events match this filter.
+                  </p>
+                ) : (
+                  consoleEvents.map((evt) => {
+                    const p = evt.payload as { level: string; message: string; source?: string; line?: number };
+                    return (
+                      <div
+                        key={evt.eventId}
+                        onClick={() => setOffsetMs(Math.max(0, evt.timestamp - timeline.startTime))}
+                        className="rounded-[4px] border border-[var(--border-hairline)] p-2.5 font-mono text-xs cursor-pointer hover:bg-[var(--bg-subtle)]"
+                      >
+                        <div className="flex items-center justify-between">
+                          <Badge tone={p.level === "error" ? "error" : p.level === "warn" ? "warn" : "neutral"}>
+                            <Terminal className="h-3 w-3" />
+                            {p.level}
+                          </Badge>
+                          <span className="text-[11px] text-[var(--text-secondary)]">
+                            {p.source ? `${p.source}:${p.line ?? 0}` : ""}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 break-words text-[var(--text-primary)]">{p.message}</p>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {activeTab === "network" && (
+              <div className="space-y-2">
+                {networkEvents.length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)] py-6 text-center">
+                    No network requests recorded in this session.
+                  </p>
+                ) : (
+                  networkEvents.map((evt) => {
+                    const p = evt.payload as {
+                      method: string;
+                      url: string;
+                      status: number;
+                      durationMs: number;
+                      failureReason?: string;
+                    };
+                    const failed = p.status === 0 || p.status >= 400;
+                    return (
+                      <div
+                        key={evt.eventId}
+                        onClick={() => setOffsetMs(Math.max(0, evt.timestamp - timeline.startTime))}
+                        className="rounded-[4px] border border-[var(--border-hairline)] p-2.5 font-mono text-xs cursor-pointer hover:bg-[var(--bg-subtle)]"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <Badge tone={failed ? "error" : "ok"}>
+                              {failed ? <WifiOff className="h-3 w-3" /> : <Globe className="h-3 w-3" />}
+                              {p.method} {p.status}
+                            </Badge>
+                            <span className="text-[11px] text-[var(--text-secondary)]">
+                              {p.durationMs}ms
+                            </span>
+                          </div>
+                          {p.failureReason && (
+                            <span className="text-[11px] text-[var(--status-error)]">
+                              {p.failureReason}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 break-all text-[var(--text-primary)]">{p.url}</p>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {activeTab === "environment" && (
+              <dl className="divide-y divide-[var(--border-hairline)] text-xs">
+                {[
+                  ["Environment", sessionMeta.environment ?? "production"],
+                  ["Release", sessionMeta.release ?? "untagged"],
+                  ["Viewport", `${sessionMeta.viewport?.width ?? 1280} × ${sessionMeta.viewport?.height ?? 720}`],
+                  ["Locale / TZ", `${sessionMeta.locale ?? "en-US"} (${sessionMeta.timezone ?? "UTC"})`],
+                  ["SDK Version", sessionMeta.sdkVersion ?? "0.1.0"],
+                  ["User Agent", sessionMeta.userAgent ?? "Unknown"],
+                ].map(([label, val]) => (
+                  <div key={label} className="flex justify-between gap-4 py-2.5">
+                    <dt className="text-[var(--text-secondary)] shrink-0">{label}</dt>
+                    <dd className="font-mono text-[var(--text-primary)] text-right break-all">{val}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {activeTab === "investigation" && (
+              <div className="space-y-3 text-xs">
+                <div>
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                    Investigation Title
+                  </label>
+                  <input
+                    type="text"
+                    value={invTitle}
+                    disabled={readOnly}
+                    onChange={(e) => setInvTitle(e.target.value)}
+                    className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                    Evidence Notes
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={invNotes}
+                    disabled={readOnly}
+                    onChange={(e) => setInvNotes(e.target.value)}
+                    placeholder="Document root cause, failing endpoint, and reproduction steps..."
+                    className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                      Status
+                    </label>
+                    <select
+                      value={invStatus}
+                      disabled={readOnly}
+                      onChange={(e) => setInvStatus(e.target.value as typeof invStatus)}
+                      className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--text-primary)]"
+                    >
+                      <option value="open">Open</option>
+                      <option value="investigating">Investigating</option>
+                      <option value="resolved">Resolved</option>
+                      <option value="ignored">Ignored</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                      Resolution Summary
+                    </label>
+                    <input
+                      type="text"
+                      value={invResolution}
+                      disabled={readOnly}
+                      onChange={(e) => setInvResolution(e.target.value)}
+                      placeholder="Fix PR or workaround..."
+                      className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                    />
+                  </div>
+                </div>
+
+                {!readOnly && projectId && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <Button size="sm" onClick={handleSaveInvestigation} disabled={savingInv}>
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <ToSent sent={savedFeedback} idleLabel="Save Investigation" sentLabel="Saved" />
+                    </Button>
+                    {invId && (
+                      <Button size="sm" variant="secondary" onClick={handleCreateShareLink}>
+                        <Share2 className="h-3.5 w-3.5" />
+                        <ToSent sent={copiedShare} idleLabel="Create Share Link" sentLabel="Copied Link" />
+                      </Button>
+                    )}
+                  </div>
+                )}
+
+                {shareUrl && (
+                  <div className="flex items-center justify-between gap-2 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 font-mono text-[11px]">
+                    <span className="truncate">{shareUrl}</span>
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                  </div>
+                )}
+
+                {isSyntheticDemo && !projectId && (
+                  <p className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)] pt-1">
+                    <AlertTriangle className="h-3.5 w-3.5 text-[var(--accent-coral)]" />
+                    Demo mode: sign in to your workspace to save notes and generate share links.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
