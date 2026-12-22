@@ -106,7 +106,7 @@ export type BugloomEventEnvelope<TPayload = unknown> = Omit<
   z.infer<typeof BugloomEventEnvelopeSchema>,
   "payload"
 > & {
-  payload: TPayload;
+  payload?: TPayload;
 };
 
 export const IngestBatchRequestSchema = z.object({

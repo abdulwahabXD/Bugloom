@@ -25,3 +25,18 @@ This log tracks completed engineering milestones, architectural decisions, test 
 
 ### Next Milestones
 - Phase 1: Initialize npm/pnpm monorepo, TypeScript strict config, Tailwind CSS, `@bugloom/event-schema`, `@bugloom/privacy`, `@bugloom/shared`, `@bugloom/ui`, Next.js web app, Vitest, ESLint, Prettier, and GitHub Actions CI.
+
+---
+
+## 2026-12-22 — Phases 1–8: Core Platform, SDK, Replay Engine, Workspace & Extension
+
+### Completed
+- Built npm workspaces monorepo with 6 packages (`@bugloom/event-schema`, `@bugloom/privacy`, `@bugloom/shared`, `@bugloom/ui`, `@bugloom/capture-sdk`, `@bugloom/replay-engine`), `apps/web` (Next.js 15 App Router), `apps/extension` (Manifest V3), and `examples/demo-store`.
+- Implemented all 11 reusable micro-interactions in `@bugloom/ui` with `prefers-reduced-motion` and touch support.
+- Implemented full public website (`/`, `/features`, `/docs`, `/changelog`, `/community`) with an interactive synthetic demo replay centerpiece.
+- Implemented all `/app` workspace routes (`/app`, `/app/projects`, `/app/projects/new`, `/app/projects/[projectId]`, `sessions`, `sessions/[sessionId]`, `errors`, `errors/[issueId]`, `settings`, `/app/settings`, `/app/onboarding`) and `/share/[token]`.
+- Implemented `POST /api/v1/ingest` with write-only SDK key validation, domain allowlist enforcement, rate limiting, `(sessionId, sequence)` deduplication, server-side secret redaction, and error fingerprinting.
+
+### Known Limitations
+- Local development uses `.bugloom-data/store.json` by default; `supabase/migrations/0001_initial_schema.sql` is provided for production Supabase deployment, which has not yet been provisioned/verified in this environment.
+- Source-map upload and server-side stack symbolication are planned for Phase 9.

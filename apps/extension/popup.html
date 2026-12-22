@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bugloom Companion</title>
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #ffffff;
+        color: #0f1f3d;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        margin: 8px 0 4px;
+      }
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 12px;
+      }
+      button {
+        margin-top: 12px;
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 5px;
+        background: #ff6b4a;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .status {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #64748b;
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <span>Bugloom Companion</span>
+      <span style="font-size: 10px; color: #ff6b4a; font-family: monospace">MV3</span>
+    </h1>
+    <label for="endpoint">Bugloom Endpoint</label>
+    <input id="endpoint" type="text" placeholder="http://localhost:3000/api/v1/ingest" />
+    <label for="sdkKey">Write-Only SDK Key</label>
+    <input id="sdkKey" type="text" placeholder="bl_ingest_..." />
+    <div class="row">
+      <input id="maskInputs" type="checkbox" checked />
+      <label for="maskInputs" style="margin: 0">Mask all inputs by default</label>
+    </div>
+    <button id="toggleCapture">Start Session Capture</button>
+    <div id="status" class="status">Idle — no active recording</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

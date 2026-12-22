@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Bugloom Companion",
+  "version": "0.1.0",
+  "description": "Privacy-first browser session capture and bug evidence submission companion for Bugloom.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bugloom Companion"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
