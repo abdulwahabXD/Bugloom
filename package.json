@@ -1,0 +1,28 @@
+{
+  "name": "bugloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Privacy-first browser session replay and bug investigation platform.",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@bugloom/web run dev",
+    "build": "npm --workspace=@bugloom/event-schema run build && npm --workspace=@bugloom/privacy run build && npm --workspace=@bugloom/shared run build && npm --workspace=@bugloom/ui run build && npm --workspace=@bugloom/capture-sdk run build && npm --workspace=@bugloom/replay-engine run build && npm --workspace=@bugloom/web run build",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
