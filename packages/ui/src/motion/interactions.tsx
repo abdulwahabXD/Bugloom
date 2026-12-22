@@ -1,0 +1,330 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check, Plus } from "lucide-react";
+
+/** 1. ArrowRelay: Arrow shifts forward on hover to communicate navigation. */
+export function ArrowRelay({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      className={`group inline-flex items-center gap-2 ${className}`}
+      whileHover={reduced ? undefined : "hover"}
+      initial="rest"
+    >
+      <span>{children}</span>
+      <motion.span
+        className="inline-flex"
+        variants={{
+          rest: { x: 0 },
+          hover: { x: 4, transition: { type: "spring", stiffness: 450, damping: 28 } },
+        }}
+      >
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </motion.span>
+    </motion.span>
+  );
+}
+
+/** 2. LetterRoll: Text characters roll cleanly during state transitions. */
+export function LetterRoll({
+  text,
+  active = false,
+  className = "",
+}: {
+  text: string;
+  active?: boolean;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return <span className={className}>{text}</span>;
+  }
+  return (
+    <span className={`inline-flex overflow-hidden ${className}`} aria-label={text}>
+      {text.split("").map((char, idx) => (
+        <motion.span
+          key={`${idx}-${char}`}
+          aria-hidden="true"
+          className="inline-block"
+          animate={active ? { y: [0, -3, 0] } : { y: 0 }}
+          transition={{ duration: 0.28, delay: idx * 0.015, ease: "easeOut" }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+/** 3. SquareFill: Progressive square fill indicating activation/recording state. */
+export function SquareFill({
+  active,
+  size = 12,
+  className = "",
+}: {
+  active: boolean;
+  size?: number;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <span
+      className={`relative inline-flex items-center justify-center border border-[var(--border-strong)] overflow-hidden ${className}`}
+      style={{ width: size, height: size, borderRadius: 2 }}
+      aria-hidden="true"
+    >
+      <motion.span
+        className="absolute inset-0 bg-[var(--accent-coral)] origin-bottom"
+        initial={false}
+        animate={{ scaleY: active ? 1 : 0 }}
+        transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </span>
+  );
+}
+
+/** 4. TracingLine: Precision line traces across an element to reveal progress or focus. */
+export function TracingLine({
+  progress,
+  className = "",
+}: {
+  progress: number;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  const clamped = Math.max(0, Math.min(1, progress));
+  return (
+    <div
+      className={`relative h-[2px] w-full bg-[var(--border-hairline)] overflow-hidden ${className}`}
+      role="progressbar"
+      aria-valuenow={Math.round(clamped * 100)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+    >
+      <motion.div
+        className="absolute inset-y-0 left-0 bg-[var(--accent-coral)]"
+        initial={false}
+        animate={{ width: `${clamped * 100}%` }}
+        transition={reduced ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }}
+      />
+    </div>
+  );
+}
+
+/** 5. LiftAndTilt: Subtle pointer-reactive elevation and tilt on interactive panels. */
+export function LiftAndTilt({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType === "touch" || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rotateX: -py * 4, rotateY: px * 4 });
+  };
+
+  const reset = () => setTilt({ rotateX: 0, rotateY: 0 });
+
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+      animate={reduced ? undefined : { rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
+      whileHover={reduced ? undefined : { y: -2 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      style={{ transformPerspective: 900 }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** 6. Brackets: Technical [ ] brackets expand around an active or hovered item. */
+export function Brackets({
+  active = false,
+  children,
+  className = "",
+}: {
+  active?: boolean;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      className={`inline-flex items-center gap-1 ${className}`}
+      initial={false}
+      whileHover={reduced ? undefined : "active"}
+      animate={active ? "active" : "rest"}
+    >
+      <motion.span
+        aria-hidden="true"
+        className="font-mono text-[var(--accent-coral)]"
+        variants={{
+          rest: { opacity: 0.35, x: 2 },
+          active: { opacity: 1, x: 0 },
+        }}
+        transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+      >
+        [
+      </motion.span>
+      <span>{children}</span>
+      <motion.span
+        aria-hidden="true"
+        className="font-mono text-[var(--accent-coral)]"
+        variants={{
+          rest: { opacity: 0.35, x: -2 },
+          active: { opacity: 1, x: 0 },
+        }}
+        transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+      >
+        ]
+      </motion.span>
+    </motion.span>
+  );
+}
+
+/** 7. ToSent: Button label transitions cleanly into a confirmed sent/copied state. */
+export function ToSent({
+  sent,
+  idleLabel,
+  sentLabel = "Sent",
+}: {
+  sent: boolean;
+  idleLabel: string;
+  sentLabel?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      key={sent ? "sent" : "idle"}
+      initial={reduced ? false : { opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18 }}
+      className="inline-flex items-center gap-1.5"
+    >
+      {sent && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+      <span>{sent ? sentLabel : idleLabel}</span>
+    </motion.span>
+  );
+}
+
+/** 8. SelectionHop: Spring-physics selection indicator hopping between options. */
+export function SelectionHop({
+  layoutId = "bugloom-selection-hop",
+  className = "",
+}: {
+  layoutId?: string;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      layoutId={layoutId}
+      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 36 }}
+      className={`absolute inset-0 rounded-[4px] bg-[var(--bg-ice-soft)] border border-[var(--border-strong)] -z-10 ${className}`}
+    />
+  );
+}
+
+/** 9. PlusToCross: Plus icon rotates 45deg into a cross when toggling. */
+export function PlusToCross({ open, className = "" }: { open: boolean; className?: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      className={`inline-flex items-center justify-center ${className}`}
+      animate={{ rotate: open ? 45 : 0 }}
+      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 28 }}
+      aria-hidden="true"
+    >
+      <Plus className="h-4 w-4" />
+    </motion.span>
+  );
+}
+
+/** 10. PenUnderline: Crisp underline draws beneath text during hover/focus. */
+export function PenUnderline({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      className={`relative inline-block ${className}`}
+      initial="rest"
+      whileHover={reduced ? undefined : "hover"}
+      whileFocus={reduced ? undefined : "hover"}
+    >
+      <span>{children}</span>
+      <motion.span
+        aria-hidden="true"
+        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-coral)] origin-left"
+        variants={{
+          rest: { scaleX: 0 },
+          hover: { scaleX: 1, transition: { duration: 0.2, ease: "easeOut" } },
+        }}
+      />
+    </motion.span>
+  );
+}
+
+/** 11. CursorRing: Subtle pointer-following ring for desktop precision surfaces. */
+export function CursorRing({ enabled = true }: { enabled?: boolean }) {
+  const reduced = useReducedMotion();
+  const [pos, setPos] = useState<{ x: number; y: number; visible: boolean }>({
+    x: -100,
+    y: -100,
+    visible: false,
+  });
+
+  useEffect(() => {
+    if (!enabled || reduced || typeof window === "undefined") return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const onMove = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const interactive = Boolean(target?.closest("a, button, [role='tab'], [data-interactive]"));
+      setPos({ x: e.clientX, y: e.clientY, visible: interactive });
+    };
+    const onLeave = () => setPos((p) => ({ ...p, visible: false }));
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerleave", onLeave);
+    };
+  }, [enabled, reduced]);
+
+  if (!enabled || reduced || !pos.visible) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 left-0 z-50 h-7 w-7 rounded-full border border-[var(--accent-coral)]/50"
+      animate={{ x: pos.x - 14, y: pos.y - 14, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 550, damping: 35, mass: 0.4 }}
+    />
+  );
+}
