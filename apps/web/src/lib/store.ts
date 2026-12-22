@@ -5,6 +5,11 @@ import { redactText, redactUrl } from "@bugloom/privacy";
 import { computeErrorFingerprint, generatePrefixedToken } from "@bugloom/shared";
 import { hashPassword, sha256, verifyPassword } from "./crypto";
 import { createSeedDatabase } from "./seed-demo";
+import {
+  syncInvestigationToSupabase,
+  syncProjectToSupabase,
+  syncSessionToSupabase,
+} from "./supabase-sync";
 import type {
   BugloomDatabase,
   ErrorIssueRecord,
@@ -157,6 +162,7 @@ export function createProject(input: {
   db.projects.push(project);
   db.apiKeys.push(apiKey);
   writeDb(db);
+  void syncProjectToSupabase(project);
   return { project, rawIngestKey };
 }
 
@@ -351,6 +357,7 @@ export function ingestBatch(project: ProjectRecord, batch: IngestBatchRequest): 
   }
 
   writeDb(db);
+  void syncSessionToSupabase(session);
   return { accepted, deduplicated, sessionId: batch.sessionId };
 }
 
@@ -441,6 +448,7 @@ export function upsertInvestigation(input: {
     existing.status = input.status;
     existing.updatedAt = now;
     writeDb(db);
+    void syncInvestigationToSupabase(existing);
     return existing;
   }
 
@@ -459,6 +467,7 @@ export function upsertInvestigation(input: {
   };
   db.investigations.push(created);
   writeDb(db);
+  void syncInvestigationToSupabase(created);
   return created;
 }
 
