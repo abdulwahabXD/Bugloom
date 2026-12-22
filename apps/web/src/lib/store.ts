@@ -17,11 +17,22 @@ import type {
   UserRecord,
 } from "./types";
 
+const globalStore = globalThis as typeof globalThis & {
+  __bugloomMemoryDb?: BugloomDatabase;
+};
+
 function getStorePath(): string {
-  return join(process.cwd(), ".bugloom-data", "store.json");
+  const baseDir =
+    process.env.VERCEL === "1" || process.env.AWS_LAMBDA_FUNCTION_NAME
+      ? "/tmp"
+      : process.cwd();
+  return join(baseDir, ".bugloom-data", "store.json");
 }
 
 function readDb(): BugloomDatabase {
+  if (globalStore.__bugloomMemoryDb) {
+    return globalStore.__bugloomMemoryDb;
+  }
   const path = getStorePath();
   if (!existsSync(path)) {
     const seed = createSeedDatabase();
@@ -30,7 +41,9 @@ function readDb(): BugloomDatabase {
   }
   try {
     const raw = readFileSync(path, "utf8");
-    return JSON.parse(raw) as BugloomDatabase;
+    const parsed = JSON.parse(raw) as BugloomDatabase;
+    globalStore.__bugloomMemoryDb = parsed;
+    return parsed;
   } catch {
     const seed = createSeedDatabase();
     writeDb(seed);
@@ -39,12 +52,17 @@ function readDb(): BugloomDatabase {
 }
 
 function writeDb(db: BugloomDatabase): void {
-  const path = getStorePath();
-  const dir = dirname(path);
-  if (!existsSync(dir)) {
-    mkdirSync(dir, { recursive: true });
+  globalStore.__bugloomMemoryDb = db;
+  try {
+    const path = getStorePath();
+    const dir = dirname(path);
+    if (!existsSync(dir)) {
+      mkdirSync(dir, { recursive: true });
+    }
+    writeFileSync(path, JSON.stringify(db, null, 2), "utf8");
+  } catch {
+    // Fallback safely to in-memory store on read-only serverless filesystems
   }
-  writeFileSync(path, JSON.stringify(db, null, 2), "utf8");
 }
 
 export function authenticateUser(email: string, password: string): UserRecord | null {

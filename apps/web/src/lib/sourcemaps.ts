@@ -11,7 +11,11 @@ export interface SourceMapRecord {
 }
 
 function getMapsPath(): string {
-  return join(process.cwd(), ".bugloom-data", "sourcemaps.json");
+  const baseDir =
+    process.env.VERCEL === "1" || process.env.AWS_LAMBDA_FUNCTION_NAME
+      ? "/tmp"
+      : process.cwd();
+  return join(baseDir, ".bugloom-data", "sourcemaps.json");
 }
 
 function readMaps(): SourceMapRecord[] {
