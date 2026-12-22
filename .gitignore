@@ -30,3 +30,6 @@ Thumbs.db
 npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
+
+# Next.js generated type file
+next-env.d.ts
