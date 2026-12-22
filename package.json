@@ -10,7 +10,8 @@
   ],
   "scripts": {
     "dev": "npm --workspace=@bugloom/web run dev",
-    "build": "npm --workspace=@bugloom/event-schema run build && npm --workspace=@bugloom/privacy run build && npm --workspace=@bugloom/shared run build && npm --workspace=@bugloom/ui run build && npm --workspace=@bugloom/capture-sdk run build && npm --workspace=@bugloom/replay-engine run build && npm --workspace=@bugloom/web run build",
+    "build:packages": "node scripts/build-packages.mjs",
+    "build": "npm --workspace=@bugloom/web run build",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "test": "vitest run",
