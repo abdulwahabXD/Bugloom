@@ -235,10 +235,10 @@ export function Brackets({
         aria-hidden="true"
         className="font-mono text-[var(--accent-coral)]"
         variants={{
-          rest: { opacity: 0.35, x: 2 },
+          rest: { opacity: 0.28, x: 3 },
           active: { opacity: 1, x: 0 },
         }}
-        transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+        transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 28 }}
       >
         [
       </motion.span>
@@ -247,10 +247,10 @@ export function Brackets({
         aria-hidden="true"
         className="font-mono text-[var(--accent-coral)]"
         variants={{
-          rest: { opacity: 0.35, x: -2 },
+          rest: { opacity: 0.28, x: -3 },
           active: { opacity: 1, x: 0 },
         }}
-        transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+        transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 28 }}
       >
         ]
       </motion.span>
