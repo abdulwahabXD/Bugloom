@@ -11,6 +11,8 @@ const packages = [
   "@bugloom/ui",
   "@bugloom/capture-sdk",
   "@bugloom/replay-engine",
+  "@bugloom/react",
+  "@bugloom/nextjs",
 ];
 
 for (const pkg of packages) {
