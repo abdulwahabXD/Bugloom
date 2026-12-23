@@ -51,26 +51,39 @@ export function Button({
 
 export function Badge({
   tone = "neutral",
+  dot = false,
   children,
   className = "",
 }: {
   tone?: "neutral" | "ice" | "coral" | "ok" | "warn" | "error";
+  dot?: boolean;
   children: React.ReactNode;
   className?: string;
 }) {
   const tones = {
     neutral: "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)]",
-    ice: "bg-[var(--bg-ice-soft)] text-[var(--text-primary)] border-[var(--bg-ice)]",
+    ice: "bg-[var(--bg-ice-soft)] text-[var(--text-primary)] border-[var(--bg-ice)]/70",
     coral: "bg-[var(--accent-coral-soft)] text-[var(--accent-coral)] border-[var(--accent-coral)]/30",
-    ok: "bg-teal-500/10 text-[var(--status-ok)] border-teal-500/25",
-    warn: "bg-amber-500/10 text-[var(--status-warn)] border-amber-500/25",
-    error: "bg-rose-500/10 text-[var(--status-error)] border-rose-500/25",
+    ok: "bg-[var(--accent-signal-soft)] text-[var(--status-ok)] border-[var(--status-ok)]/25",
+    warn: "bg-[var(--status-warn)]/10 text-[var(--status-warn)] border-[var(--status-warn)]/25",
+    error: "bg-[var(--status-error)]/10 text-[var(--status-error)] border-[var(--status-error)]/25",
+  };
+  const dotTones = {
+    neutral: "bg-[var(--text-muted)]",
+    ice: "bg-[var(--accent-ice)]",
+    coral: "bg-[var(--accent-coral)]",
+    ok: "bg-[var(--status-ok)]",
+    warn: "bg-[var(--status-warn)]",
+    error: "bg-[var(--status-error)]",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono font-medium border rounded-[4px] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-[3px] text-[10px] leading-none font-mono font-medium uppercase tracking-[0.08em] border rounded-[4px] ${tones[tone]} ${className}`}
     >
+      {dot && (
+        <span className={`h-1.5 w-1.5 rounded-full ${dotTones[tone]} shadow-[0_0_8px_currentColor]`} aria-hidden="true" />
+      )}
       {children}
     </span>
   );
