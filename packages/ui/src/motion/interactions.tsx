@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 /** 1. ArrowRelay: Arrow shifts forward on hover to communicate navigation. */
 export function ArrowRelay({
@@ -325,12 +325,15 @@ export function PlusToCross({ open, className = "" }: { open: boolean; className
   const reduced = useReducedMotion();
   return (
     <motion.span
-      className={`inline-flex items-center justify-center ${className}`}
-      animate={{ rotate: open ? 45 : 0 }}
-      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 28 }}
+      className={`relative inline-flex h-4 w-4 items-center justify-center ${className}`}
+      animate={{ rotate: open ? 45 : 0, scale: open ? 1.05 : 1 }}
+      whileHover={reduced ? undefined : { scale: 1.12 }}
+      whileTap={reduced ? undefined : { scale: 0.92 }}
+      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 460, damping: 24 }}
       aria-hidden="true"
     >
-      <Plus className="h-4 w-4" />
+      <span className="absolute h-[1.6px] w-4 rounded-full bg-current" />
+      <span className="absolute h-4 w-[1.6px] rounded-full bg-current" />
     </motion.span>
   );
 }
