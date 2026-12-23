@@ -270,16 +270,30 @@ export function ToSent({
 }) {
   const reduced = useReducedMotion();
   return (
-    <motion.span
-      key={sent ? "sent" : "idle"}
-      initial={reduced ? false : { opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18 }}
-      className="inline-flex items-center gap-1.5"
-    >
-      {sent && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-      <span>{sent ? sentLabel : idleLabel}</span>
-    </motion.span>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={sent ? "sent" : "idle"}
+        initial={reduced ? false : { opacity: 0, y: 7 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduced ? { opacity: 0 } : { opacity: 0, y: -7 }}
+        transition={{ duration: 0.16, ease: "easeOut" }}
+        className="inline-flex items-center gap-1.5"
+      >
+        {sent && (
+          <motion.span
+            className="inline-flex"
+            initial={reduced ? false : { scale: 0.35, rotate: -25 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={
+              reduced ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 20 }
+            }
+          >
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          </motion.span>
+        )}
+        <span>{sent ? sentLabel : idleLabel}</span>
+      </motion.span>
+    </AnimatePresence>
   );
 }
 
