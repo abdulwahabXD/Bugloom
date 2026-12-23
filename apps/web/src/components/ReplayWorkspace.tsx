@@ -118,6 +118,8 @@ export function ReplayWorkspace({
   const [savedFeedback, setSavedFeedback] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [copiedShare, setCopiedShare] = useState(false);
+  const [shareExpiry, setShareExpiry] = useState("72");
+  const [sharePassword, setSharePassword] = useState("");
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -280,7 +282,11 @@ export function ReplayWorkspace({
     const res = await fetch(`/api/projects/${projectId}/share`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ investigationId: invId, expiresInHours: 72 }),
+      body: JSON.stringify({
+        investigationId: invId,
+        expiresInHours: Number(shareExpiry),
+        ...(sharePassword.trim().length >= 4 ? { password: sharePassword.trim() } : {}),
+      }),
     });
     if (res.ok) {
       const data = (await res.json()) as { shareLink?: { token: string } };
@@ -794,42 +800,45 @@ export function ReplayWorkspace({
             )}
 
             {activeTab === "investigation" && (
-              <div className="space-y-3 text-xs">
+              <div className="space-y-4 text-xs">
                 <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Investigation Title
+                  <label htmlFor="inv-title" className="field-label">
+                    Investigation title
                   </label>
                   <input
+                    id="inv-title"
                     type="text"
                     value={invTitle}
                     disabled={readOnly}
                     onChange={(e) => setInvTitle(e.target.value)}
-                    className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                    className="input disabled:cursor-not-allowed disabled:opacity-70"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Evidence Notes
+                  <label htmlFor="inv-notes" className="field-label">
+                    Evidence notes
                   </label>
                   <textarea
+                    id="inv-notes"
                     rows={3}
                     value={invNotes}
                     disabled={readOnly}
                     onChange={(e) => setInvNotes(e.target.value)}
-                    placeholder="Document root cause, failing endpoint, and reproduction steps..."
-                    className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                    placeholder="Document root cause, failing endpoint, and reproduction steps…"
+                    className="input resize-y disabled:cursor-not-allowed disabled:opacity-70"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                    <label htmlFor="inv-status" className="field-label">
                       Status
                     </label>
                     <select
+                      id="inv-status"
                       value={invStatus}
                       disabled={readOnly}
                       onChange={(e) => setInvStatus(e.target.value as typeof invStatus)}
-                      className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--text-primary)]"
+                      className="input disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       <option value="open">Open</option>
                       <option value="investigating">Investigating</option>
@@ -838,45 +847,97 @@ export function ReplayWorkspace({
                     </select>
                   </div>
                   <div>
-                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                      Resolution Summary
+                    <label htmlFor="inv-resolution" className="field-label">
+                      Resolution summary
                     </label>
                     <input
+                      id="inv-resolution"
                       type="text"
                       value={invResolution}
                       disabled={readOnly}
                       onChange={(e) => setInvResolution(e.target.value)}
-                      placeholder="Fix PR or workaround..."
-                      className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                      placeholder="Fix PR or workaround…"
+                      className="input disabled:cursor-not-allowed disabled:opacity-70"
                     />
                   </div>
                 </div>
 
                 {!readOnly && projectId && (
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <Button size="sm" onClick={handleSaveInvestigation} disabled={savingInv}>
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <ToSent sent={savedFeedback} idleLabel="Save Investigation" sentLabel="Saved" />
-                    </Button>
-                    {invId && (
-                      <Button size="sm" variant="secondary" onClick={handleCreateShareLink}>
-                        <Share2 className="h-3.5 w-3.5" />
-                        <ToSent sent={copiedShare} idleLabel="Create Share Link" sentLabel="Copied Link" />
+                  <div className="space-y-3 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button size="sm" onClick={handleSaveInvestigation} disabled={savingInv}>
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ToSent sent={savedFeedback} idleLabel="Save investigation" sentLabel="Saved" />
                       </Button>
+                    </div>
+
+                    {invId ? (
+                      <div className="space-y-3 border-t border-[var(--border-hairline)] pt-3">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-coral)]">
+                          Share evidence
+                        </p>
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          <div>
+                            <label htmlFor="share-expiry" className="field-label">
+                              Link expiry
+                            </label>
+                            <select
+                              id="share-expiry"
+                              value={shareExpiry}
+                              onChange={(e) => setShareExpiry(e.target.value)}
+                              className="input"
+                            >
+                              <option value="24">24 hours</option>
+                              <option value="72">72 hours</option>
+                              <option value="168">7 days</option>
+                              <option value="720">30 days</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label htmlFor="share-password" className="field-label">
+                              Password (optional)
+                            </label>
+                            <input
+                              id="share-password"
+                              type="password"
+                              minLength={4}
+                              maxLength={64}
+                              value={sharePassword}
+                              onChange={(e) => setSharePassword(e.target.value)}
+                              placeholder="4+ characters"
+                              className="input"
+                            />
+                          </div>
+                        </div>
+                        <Button size="sm" variant="secondary" onClick={handleCreateShareLink}>
+                          <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ToSent sent={copiedShare} idleLabel="Create share link" sentLabel="Copied link" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <p className="border-t border-[var(--border-hairline)] pt-3 font-mono text-[10px] text-[var(--text-muted)]">
+                        Save the investigation first to unlock read-only share links.
+                      </p>
                     )}
                   </div>
                 )}
 
                 {shareUrl && (
-                  <div className="flex items-center justify-between gap-2 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 font-mono text-[11px]">
+                  <div className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-code)] px-3 py-2 font-mono text-[11px] text-[var(--accent-signal)]">
                     <span className="truncate">{shareUrl}</span>
-                    <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
                   </div>
                 )}
 
+                {readOnly && !shareUrl && (
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                    Read-only view · editing disabled
+                  </p>
+                )}
+
                 {isSyntheticDemo && !projectId && (
-                  <p className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)] pt-1">
-                    <AlertTriangle className="h-3.5 w-3.5 text-[var(--accent-coral)]" />
+                  <p className="flex items-center gap-1.5 pt-1 text-[11px] text-[var(--text-secondary)]">
+                    <AlertTriangle className="h-3.5 w-3.5 text-[var(--accent-coral)]" aria-hidden="true" />
                     Demo mode: sign in to your workspace to save notes and generate share links.
                   </p>
                 )}
