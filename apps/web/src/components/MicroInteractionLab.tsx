@@ -13,7 +13,7 @@ import {
   TracingLine,
   PenUnderline,
 } from "@bugloom/ui";
-import { MovePointer } from "lucide-react";
+import { MousePointer } from "lucide-react";
 
 const WORDS = ["Capture", "Redact", "Replay", "Resolve"];
 
@@ -167,7 +167,7 @@ export function MicroInteractionLab() {
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" />
           </span>
           <span>
-            <MovePointer className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+            <MousePointer className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
             Move across the page
           </span>
         </div>
