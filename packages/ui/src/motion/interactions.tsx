@@ -190,7 +190,7 @@ export function LiftAndTilt({
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rotateX: -py * 4, rotateY: px * 4 });
+    setTilt({ rotateX: -py * 5, rotateY: px * 5 });
   };
 
   const reset = () => setTilt({ rotateX: 0, rotateY: 0 });
@@ -200,11 +200,13 @@ export function LiftAndTilt({
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={reset}
+      onPointerCancel={reset}
       animate={reduced ? undefined : { rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
-      whileHover={reduced ? undefined : { y: -2 }}
-      transition={{ type: "spring", stiffness: 320, damping: 24 }}
-      style={{ transformPerspective: 900 }}
-      className={className}
+      whileHover={reduced ? undefined : { y: -5, scale: 1.006 }}
+      whileTap={reduced ? undefined : { scale: 0.995 }}
+      transition={{ type: "spring", stiffness: 300, damping: 22, mass: 0.6 }}
+      style={{ transformPerspective: 1000, transformStyle: "preserve-3d" }}
+      className={`motion-safe:will-change-transform ${className}`}
     >
       {children}
     </motion.div>
