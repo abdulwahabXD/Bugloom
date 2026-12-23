@@ -374,10 +374,11 @@ export function PenUnderline({
 /** 11. CursorRing: Subtle pointer-following ring for desktop precision surfaces. */
 export function CursorRing({ enabled = true }: { enabled?: boolean }) {
   const reduced = useReducedMotion();
-  const [pos, setPos] = useState<{ x: number; y: number; visible: boolean }>({
+  const [pos, setPos] = useState({
     x: -100,
     y: -100,
     visible: false,
+    interactive: false,
   });
 
   useEffect(() => {
@@ -386,27 +387,44 @@ export function CursorRing({ enabled = true }: { enabled?: boolean }) {
 
     const onMove = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
-      const interactive = Boolean(target?.closest("a, button, [role='tab'], [data-interactive]"));
-      setPos({ x: e.clientX, y: e.clientY, visible: interactive });
+      const interactive = Boolean(
+        target?.closest("a, button, [role='tab'], [role='button'], input, textarea, select, [data-interactive]")
+      );
+      setPos({ x: e.clientX, y: e.clientY, visible: true, interactive });
     };
-    const onLeave = () => setPos((p) => ({ ...p, visible: false }));
+    const onLeave = () => setPos((p) => ({ ...p, visible: false, interactive: false }));
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerleave", onLeave);
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, [enabled, reduced]);
 
   if (!enabled || reduced || !pos.visible) return null;
 
   return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-50 h-7 w-7 rounded-full border border-[var(--accent-coral)]/50"
-      animate={{ x: pos.x - 14, y: pos.y - 14, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 550, damping: 35, mass: 0.4 }}
-    />
+    <>
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[70] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--accent-coral)]"
+        animate={{
+          x: pos.x - 16,
+          y: pos.y - 16,
+          scale: pos.interactive ? 1.35 : 0.72,
+          opacity: pos.interactive ? 0.95 : 0.45,
+          backgroundColor: pos.interactive ? "var(--accent-coral-soft)" : "transparent",
+        }}
+        transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.45 }}
+        style={{ boxShadow: "0 0 18px -6px var(--accent-coral)" }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[70] h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]"
+        animate={{ x: pos.x - 3, y: pos.y - 3, opacity: pos.interactive ? 0.2 : 0.9 }}
+        transition={{ type: "spring", stiffness: 900, damping: 42, mass: 0.25 }}
+      />
+    </>
   );
 }
