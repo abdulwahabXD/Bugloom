@@ -406,11 +406,21 @@ export function ReplayWorkspace({
           </div>
 
           {/* Playback Controls & Interactive Timeline */}
-          <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:p-4 space-y-3">
-            <TracingLine progress={progress} />
+          <div className="space-y-3.5 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:p-4">
+            <div className="flex items-center gap-3">
+              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Timeline
+              </span>
+              <div className="flex-1">
+                <TracingLine progress={progress} />
+              </div>
+              <span className="shrink-0 font-mono text-[10px] tabular text-[var(--text-secondary)]">
+                {Math.round(progress * 100)}%
+              </span>
+            </div>
 
             {/* Marker Scrubber */}
-            <div className="relative h-6 w-full rounded-[4px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex items-center px-2">
+            <div className="relative flex h-9 w-full items-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5">
               <input
                 type="range"
                 aria-label="Replay timeline scrubber"
@@ -421,7 +431,7 @@ export function ReplayWorkspace({
                   setPlaying(false);
                   setOffsetMs(Number(e.target.value));
                 }}
-                className="w-full accent-[var(--accent-coral)] cursor-pointer"
+                className="relative z-10 w-full accent-[var(--accent-coral)] cursor-pointer"
               />
               {timeline.markers.map((marker) => {
                 const leftPct =
@@ -440,16 +450,16 @@ export function ReplayWorkspace({
                       setOffsetMs(marker.offsetMs);
                     }}
                     style={{ left: `calc(${Math.min(97, Math.max(2, leftPct))}%)` }}
-                    className={`absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-white cursor-pointer ${
-                      isError ? "bg-[var(--accent-coral)]" : "bg-[var(--text-primary)]/50"
+                    className={`absolute z-20 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-[var(--bg-canvas)] shadow-[0_0_0_2px_var(--border-hairline)] transition-transform hover:scale-150 cursor-pointer ${
+                      isError ? "bg-[var(--accent-coral)]" : "bg-[var(--text-secondary)]"
                     }`}
                   />
                 );
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   size="sm"
                   variant="primary"
@@ -462,32 +472,66 @@ export function ReplayWorkspace({
                   <span>{playing ? "Pause" : "Play"}</span>
                 </Button>
 
-                {([0.5, 1, 2, 4] as const).map((rate) => (
-                  <button
-                    key={rate}
-                    type="button"
-                    onClick={() => setSpeed(rate)}
-                    className={`h-8 px-2 rounded-[4px] font-mono text-xs border cursor-pointer ${
-                      speed === rate
-                        ? "border-[var(--accent-coral)] bg-[var(--accent-coral-soft)] text-[var(--accent-coral)] font-semibold"
-                        : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {rate}x
-                  </button>
-                ))}
+                <div className="flex items-center gap-0.5 rounded-[7px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+                  {([0.5, 1, 2, 4] as const).map((rate) => {
+                    const selected = speed === rate;
+                    return (
+                      <button
+                        key={rate}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setSpeed(rate)}
+                        className={`relative isolate h-7 rounded-[5px] px-2 font-mono text-[11px] transition-colors cursor-pointer ${
+                          selected
+                            ? "font-semibold text-[var(--accent-coral)]"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {selected && <SelectionHop layoutId="replay-speed" className="rounded-[5px]" />}
+                        {rate}×
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="flex items-center gap-1.5">
                 <Button size="sm" variant="secondary" onClick={() => jumpError("prev")}>
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                  <span>Prev Error</span>
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Prev error</span>
                 </Button>
                 <Button size="sm" variant="secondary" onClick={() => jumpError("next")}>
-                  <span>Next Error</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <span>Next error</span>
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </div>
+            </div>
+
+            <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-[var(--text-muted)] sm:flex">
+              <span className="inline-flex items-center gap-1.5">
+                <kbd className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--text-secondary)]">
+                  Space
+                </kbd>
+                play / pause
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <kbd className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--text-secondary)]">
+                  J
+                </kbd>
+                <kbd className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--text-secondary)]">
+                  K
+                </kbd>
+                next / prev failure
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <kbd className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--text-secondary)]">
+                  ←
+                </kbd>
+                <kbd className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--text-secondary)]">
+                  →
+                </kbd>
+                scrub
+              </span>
             </div>
           </div>
         </div>
