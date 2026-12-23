@@ -713,7 +713,7 @@ export function ReplayWorkspace({
             {activeTab === "network" && (
               <div className="space-y-2">
                 {networkEvents.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)] py-6 text-center">
+                  <p className="py-8 text-center text-xs text-[var(--text-secondary)]">
                     No network requests recorded in this session.
                   </p>
                 ) : (
@@ -723,33 +723,44 @@ export function ReplayWorkspace({
                       url: string;
                       status: number;
                       durationMs: number;
+                      resourceType?: string;
                       failureReason?: string;
                     };
                     const failed = p.status === 0 || p.status >= 400;
                     return (
-                      <div
+                      <button
                         key={evt.eventId}
+                        type="button"
                         onClick={() => setOffsetMs(Math.max(0, evt.timestamp - timeline.startTime))}
-                        className="rounded-[4px] border border-[var(--border-hairline)] p-2.5 font-mono text-xs cursor-pointer hover:bg-[var(--bg-subtle)]"
+                        className={`w-full rounded-[9px] border bg-[var(--bg-elevated)] p-3 text-left font-mono text-xs transition-[border-color,transform] hover:-translate-y-px hover:border-[var(--border-strong)] cursor-pointer ${
+                          failed
+                            ? "border-[var(--status-error)]/30 border-l-2 border-l-[var(--status-error)]"
+                            : "border-[var(--border-hairline)]"
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <Badge tone={failed ? "error" : "ok"}>
-                              {failed ? <WifiOff className="h-3 w-3" /> : <Globe className="h-3 w-3" />}
+                              {failed ? <WifiOff className="h-3 w-3" aria-hidden="true" /> : <Globe className="h-3 w-3" aria-hidden="true" />}
                               {p.method} {p.status}
                             </Badge>
-                            <span className="text-[11px] text-[var(--text-secondary)]">
-                              {p.durationMs}ms
-                            </span>
+                            {p.resourceType && (
+                              <span className="rounded-[4px] border border-[var(--border-hairline)] px-1.5 py-0.5 text-[9px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                                {p.resourceType}
+                              </span>
+                            )}
                           </div>
-                          {p.failureReason && (
-                            <span className="text-[11px] text-[var(--status-error)]">
-                              {p.failureReason}
-                            </span>
-                          )}
+                          <span className="shrink-0 text-[10px] tabular text-[var(--text-secondary)]">
+                            {p.durationMs}ms · +{formatDuration(Math.max(0, evt.timestamp - timeline.startTime))}
+                          </span>
                         </div>
-                        <p className="mt-1.5 break-all text-[var(--text-primary)]">{p.url}</p>
-                      </div>
+                        <p className="mt-2 break-all leading-relaxed text-[var(--text-primary)]">{p.url}</p>
+                        {p.failureReason && (
+                          <p className="mt-1 text-[11px] text-[var(--status-error)]">
+                            {p.failureReason}
+                          </p>
+                        )}
+                      </button>
                     );
                   })
                 )}
