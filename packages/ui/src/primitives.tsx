@@ -15,28 +15,36 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-coral)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+    "group relative inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-coral)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none";
 
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
     primary:
-      "bg-[var(--accent-coral)] text-white hover:bg-[var(--accent-coral-hover)] border border-transparent",
+      "bg-[var(--accent-coral)] text-white border border-[var(--accent-coral)] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-14px_var(--accent-coral)] hover:bg-[var(--accent-coral-hover)] hover:border-[var(--accent-coral-hover)] hover:-translate-y-px",
     secondary:
-      "bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]",
+      "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-[var(--shadow-subtle)] hover:border-[var(--text-primary)] hover:-translate-y-px",
     ghost:
       "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent",
     danger:
-      "bg-[var(--status-error)] text-white hover:opacity-90 border border-transparent",
+      "bg-[var(--status-error)] text-white border border-[var(--status-error)] hover:opacity-92 hover:-translate-y-px",
   };
 
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-    sm: "h-8 px-3 text-xs rounded-[4px]",
-    md: "h-9 px-4 text-sm rounded-[5px]",
-    lg: "h-11 px-5 text-sm rounded-[6px]",
+    sm: "h-8 px-3 text-xs rounded-[5px]",
+    md: "h-9 px-4 text-[13px] rounded-[6px]",
+    lg: "h-11 px-5 text-sm rounded-[7px]",
   };
 
   return (
     <button className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props}>
-      {children}
+      {variant === "primary" && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/20 opacity-0 transition-[transform,opacity] duration-500 group-hover:translate-x-[420%] group-hover:opacity-100" />
+        </span>
+      )}
+      <span className="relative inline-flex items-center gap-2">{children}</span>
     </button>
   );
 }
