@@ -768,18 +768,26 @@ export function ReplayWorkspace({
             )}
 
             {activeTab === "environment" && (
-              <dl className="divide-y divide-[var(--border-hairline)] text-xs">
+              <dl className="overflow-hidden rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-xs">
                 {[
                   ["Environment", sessionMeta.environment ?? "production"],
                   ["Release", sessionMeta.release ?? "untagged"],
                   ["Viewport", `${sessionMeta.viewport?.width ?? 1280} × ${sessionMeta.viewport?.height ?? 720}`],
                   ["Locale / TZ", `${sessionMeta.locale ?? "en-US"} (${sessionMeta.timezone ?? "UTC"})`],
                   ["SDK Version", sessionMeta.sdkVersion ?? "0.1.0"],
+                  ["Initial URL", timeline.events[0]?.url ?? "unknown"],
                   ["User Agent", sessionMeta.userAgent ?? "Unknown"],
                 ].map(([label, val]) => (
-                  <div key={label} className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[var(--text-secondary)] shrink-0">{label}</dt>
-                    <dd className="font-mono text-[var(--text-primary)] text-right break-all">{val}</dd>
+                  <div
+                    key={label}
+                    className="flex flex-col gap-1 border-b border-[var(--border-hairline)] px-3.5 py-3 last:border-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                  >
+                    <dt className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                      {label}
+                    </dt>
+                    <dd className="break-all text-right font-mono text-[11px] text-[var(--text-primary)]">
+                      {val}
+                    </dd>
                   </div>
                 ))}
               </dl>
