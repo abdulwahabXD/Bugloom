@@ -537,11 +537,11 @@ export function ReplayWorkspace({
         </div>
 
         {/* Right: Synchronized Inspector Tabs */}
-        <div className="lg:col-span-5 flex flex-col min-h-[420px]">
+        <div className="flex min-h-[420px] flex-col lg:col-span-5">
           <div
             role="tablist"
             aria-label="Investigation panels"
-            className="flex items-center gap-1 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1.5"
+            className="flex items-center gap-0.5 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 pt-2"
           >
             {tabs.map((tab) => {
               const selected = activeTab === tab.id;
@@ -552,16 +552,16 @@ export function ReplayWorkspace({
                   aria-selected={selected}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
+                  className={`relative isolate inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-2 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                     selected
-                      ? "text-[var(--text-primary)]"
+                      ? "font-semibold text-[var(--text-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {selected && <SelectionHop layoutId="inspector-tabs" />}
+                  {selected && <SelectionHop layoutId="inspector-tabs" className="rounded-[6px]" />}
                   <span>{tab.label}</span>
                   {tab.count !== undefined && (
-                    <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                    <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
                       {tab.count}
                     </span>
                   )}
@@ -570,56 +570,79 @@ export function ReplayWorkspace({
             })}
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 max-h-[380px]">
+          <div className="max-h-[380px] flex-1 overflow-y-auto bg-[var(--bg-canvas)] p-3 sm:p-4">
             {activeTab === "timeline" && (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {timeline.sequenceGaps.length > 0 && (
-                  <div className="rounded-[4px] border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--status-warn)]">
-                    Recorded evidence notice: {timeline.sequenceGaps.length} sequence gap(s) detected in stream.
+                  <div className="flex items-start gap-2 rounded-[8px] border border-[var(--status-warn)]/30 bg-[var(--status-warn)]/[0.08] px-3 py-2.5 text-[11px] leading-relaxed text-[var(--status-warn)]">
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Recorded evidence notice: {timeline.sequenceGaps.length} sequence gap(s)
+                      detected in stream.
+                    </span>
                   </div>
                 )}
-                {timeline.markers.map((marker) => {
-                  const isActive = activeMarker?.id === marker.id;
-                  const isErr =
-                    marker.kind === "error" ||
-                    marker.kind === "network_error" ||
-                    marker.kind === "console_error";
-                  return (
-                    <button
-                      key={marker.id}
-                      type="button"
-                      onClick={() => {
-                        setPlaying(false);
-                        setOffsetMs(marker.offsetMs);
-                      }}
-                      className={`w-full text-left rounded-[4px] border px-3 py-2 transition-colors cursor-pointer ${
-                        isActive
-                          ? "border-[var(--accent-coral)] bg-[var(--accent-coral-soft)]"
-                          : "border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <Brackets active={isActive}>
-                          <span className="text-xs font-medium text-[var(--text-primary)]">
-                            {marker.label}
-                          </span>
-                        </Brackets>
-                        <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                          +{formatDuration(marker.offsetMs)}
-                        </span>
-                      </div>
-                      {marker.detail && (
-                        <p
-                          className={`mt-1 font-mono text-[11px] truncate ${
-                            isErr ? "text-[var(--status-error)]" : "text-[var(--text-secondary)]"
+                {timeline.markers.length === 0 ? (
+                  <p className="py-8 text-center text-xs text-[var(--text-secondary)]">
+                    No timeline markers were recorded in this session.
+                  </p>
+                ) : (
+                  timeline.markers.map((marker) => {
+                    const isActive = activeMarker?.id === marker.id;
+                    const isErr =
+                      marker.kind === "error" ||
+                      marker.kind === "network_error" ||
+                      marker.kind === "console_error";
+                    return (
+                      <button
+                        key={marker.id}
+                        type="button"
+                        onClick={() => {
+                          setPlaying(false);
+                          setOffsetMs(marker.offsetMs);
+                        }}
+                        className={`group flex w-full items-start gap-3 rounded-[9px] border px-3 py-2.5 text-left transition-[border-color,background-color,transform] cursor-pointer hover:-translate-y-px ${
+                          isActive
+                            ? "border-[var(--accent-coral)] bg-[var(--accent-coral-soft)]"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]"
+                        }`}
+                      >
+                        <span
+                          className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                            isErr
+                              ? "bg-[var(--accent-coral)] shadow-[0_0_8px_var(--accent-coral)]"
+                              : "bg-[var(--text-muted)]"
                           }`}
-                        >
-                          {marker.detail}
-                        </p>
-                      )}
-                    </button>
-                  );
-                })}
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center justify-between gap-2">
+                            <Brackets active={isActive}>
+                              <span className="truncate text-xs font-medium text-[var(--text-primary)]">
+                                {marker.label}
+                              </span>
+                            </Brackets>
+                            <span className="shrink-0 font-mono text-[10px] tabular text-[var(--text-secondary)]">
+                              +{formatDuration(marker.offsetMs)}
+                            </span>
+                          </span>
+                          {marker.detail && (
+                            <span
+                              className={`mt-1 block truncate font-mono text-[11px] ${
+                                isErr ? "text-[var(--status-error)]" : "text-[var(--text-secondary)]"
+                              }`}
+                            >
+                              {marker.detail}
+                            </span>
+                          )}
+                          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                            {marker.kind.replace("_", " ")}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
               </div>
             )}
 
