@@ -45,6 +45,24 @@ const DEFAULT_FLUSH_MS = 5000;
 const DEFAULT_MAX_BUFFER = 400;
 const MAX_BEACON_BYTES = 60_000;
 
+export function buildElementSelector(el: Element): string {
+  const tag = el.tagName.toLowerCase();
+  const rawId = el.id;
+  if (rawId) return `#${rawId.replace(/[^a-zA-Z0-9_-]/g, "\\$&")}`;
+  const testId = el.getAttribute("data-testid");
+  if (testId) return `${tag}[data-testid="${testId.replace(/["\\]/g, "\\$&")}"]`;
+  const classNames = Array.from(el.classList)
+    .filter((name) => !name.startsWith("bugloom-"))
+    .slice(0, 2);
+  let selector = tag + classNames.map((name) => `.${name}`).join("");
+  const parent = el.parentElement;
+  if (parent) {
+    const sameTag = Array.from(parent.children).filter((child) => child.tagName === el.tagName);
+    if (sameTag.length > 1) selector += `:nth-of-type(${sameTag.indexOf(el) + 1})`;
+  }
+  return selector;
+}
+
 export function parseStackTrace(stack?: string): StackFrame[] {
   if (!stack) return [];
   const lines = stack.split("\n").slice(0, 12);
@@ -277,6 +295,8 @@ export class BugloomClient {
     this.installConsoleCapture();
     this.installErrorCapture();
     this.installNetworkCapture();
+    this.installXhrCapture();
+    this.installClickCapture();
     this.installNavigationCapture();
 
     this.state.flushTimer = setInterval(() => {
@@ -406,6 +426,93 @@ export class BugloomClient {
     this.state.restoreFns.push(() => {
       window.fetch = originalFetch;
     });
+  }
+
+  private installXhrCapture(): void {
+    if (typeof XMLHttpRequest === "undefined") return;
+    const proto = XMLHttpRequest.prototype;
+    const originalOpen = proto.open as (
+      this: XMLHttpRequest,
+      method: string,
+      url: string | URL,
+      async?: boolean,
+      username?: string | null,
+      password?: string | null
+    ) => void;
+    const originalSend = proto.send;
+    const meta = new WeakMap<XMLHttpRequest, { method: string; url: string; startedAt: number }>();
+    const client = this;
+
+    proto.open = function (
+      this: XMLHttpRequest,
+      method: string,
+      url: string | URL,
+      async = true,
+      username?: string | null,
+      password?: string | null
+    ) {
+      meta.set(this, { method: method.toUpperCase(), url: String(url), startedAt: 0 });
+      return originalOpen.call(this, method, url, async, username, password);
+    } as typeof proto.open;
+
+    proto.send = function (this: XMLHttpRequest, body?: Document | XMLHttpRequestBodyInit | null) {
+      const info = meta.get(this);
+      if (info && !info.url.includes(client.config.endpoint)) {
+        info.startedAt = performance.now();
+        const onDone = () => {
+          if (!info.startedAt) return;
+          const durationMs = Math.round(performance.now() - info.startedAt);
+          info.startedAt = 0;
+          client.enqueue("network.request", {
+            method: info.method,
+            url: redactUrl(info.url),
+            status: this.status,
+            durationMs,
+            resourceType: "xhr",
+            failureReason:
+              this.status === 0
+                ? "Network error"
+                : this.status >= 400
+                  ? `HTTP ${this.status}`
+                  : undefined,
+          });
+        };
+        this.addEventListener("loadend", onDone, { once: true });
+      }
+      return originalSend.call(this, body);
+    } as typeof proto.send;
+
+    this.state.restoreFns.push(() => {
+      proto.open = originalOpen;
+      proto.send = originalSend;
+    });
+  }
+
+  private installClickCapture(): void {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target || typeof target.closest !== "function") return;
+      const interactive =
+        target.closest("button, a, input, select, textarea, [role='button'], [data-bugloom-click]") ??
+        target;
+      const tagName = interactive.tagName.toLowerCase();
+      let text: string | undefined;
+      if (!["input", "textarea", "select"].includes(tagName)) {
+        const raw = (interactive.getAttribute("aria-label") || interactive.textContent || "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (raw) text = redactText(raw).slice(0, 120);
+      }
+      this.enqueue("interaction.click", {
+        selector: buildElementSelector(interactive),
+        tagName,
+        text,
+        x: Math.round(event.clientX),
+        y: Math.round(event.clientY),
+      });
+    };
+    document.addEventListener("click", onClick, true);
+    this.state.restoreFns.push(() => document.removeEventListener("click", onClick, true));
   }
 
   private installNavigationCapture(): void {
