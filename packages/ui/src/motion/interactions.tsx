@@ -16,19 +16,46 @@ export function ArrowRelay({
   return (
     <motion.span
       className={`group inline-flex items-center gap-2 ${className}`}
-      whileHover={reduced ? undefined : "hover"}
       initial="rest"
+      animate="rest"
+      whileHover={reduced ? undefined : "hover"}
+      whileFocus={reduced ? undefined : "hover"}
     >
-      <span>{children}</span>
-      <motion.span
-        className="inline-flex"
-        variants={{
-          rest: { x: 0 },
-          hover: { x: 4, transition: { type: "spring", stiffness: 450, damping: 28 } },
-        }}
-      >
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </motion.span>
+      <span className="relative overflow-hidden">
+        <motion.span
+          className="inline-block"
+          variants={{
+            rest: { y: 0 },
+            hover: { y: -1, transition: { type: "spring", stiffness: 480, damping: 30 } },
+          }}
+        >
+          {children}
+        </motion.span>
+      </span>
+      <span className="relative inline-flex h-4 w-4 items-start overflow-hidden" aria-hidden="true">
+        <motion.span
+          className="absolute inline-flex"
+          variants={{
+            rest: { x: 0, opacity: 1 },
+            hover: { x: 18, opacity: 0, transition: { duration: 0.2, ease: "easeIn" } },
+          }}
+        >
+          <ArrowRight className="h-4 w-4" />
+        </motion.span>
+        <motion.span
+          className="absolute inline-flex"
+          variants={{
+            rest: { x: -18, opacity: 0 },
+            hover: {
+              x: 0,
+              opacity: 1,
+              transition: { type: "spring", stiffness: 520, damping: 28, delay: 0.06 },
+            },
+          }}
+        >
+          <ArrowRight className="h-4 w-4" />
+        </motion.span>
+      </span>
     </motion.span>
   );
 }
