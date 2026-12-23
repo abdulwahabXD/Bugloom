@@ -648,46 +648,62 @@ export function ReplayWorkspace({
 
             {activeTab === "console" && (
               <div className="space-y-2.5">
-                <div className="flex items-center gap-1.5">
-                  {(["all", "error", "warn", "info"] as const).map((lvl) => (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => setConsoleFilter(lvl)}
-                      className={`px-2 py-1 rounded-[4px] font-mono text-[11px] border cursor-pointer ${
-                        consoleFilter === lvl
-                          ? "border-[var(--text-primary)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
-                          : "border-[var(--border-hairline)] text-[var(--text-secondary)]"
-                      }`}
-                    >
-                      {lvl}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-1 rounded-[7px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5 sticky top-0 z-10 w-fit">
+                  {(["all", "error", "warn", "info"] as const).map((lvl) => {
+                    const selected = consoleFilter === lvl;
+                    return (
+                      <button
+                        key={lvl}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setConsoleFilter(lvl)}
+                        className={`relative isolate rounded-[5px] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                          selected
+                            ? "font-semibold text-[var(--accent-coral)]"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {selected && <SelectionHop layoutId="console-filter" className="rounded-[5px]" />}
+                        {lvl}
+                      </button>
+                    );
+                  })}
                 </div>
                 {consoleEvents.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)] py-6 text-center">
+                  <p className="py-8 text-center text-xs text-[var(--text-secondary)]">
                     No console events match this filter.
                   </p>
                 ) : (
                   consoleEvents.map((evt) => {
                     const p = evt.payload as { level: string; message: string; source?: string; line?: number };
+                    const level = p.level;
                     return (
-                      <div
+                      <button
                         key={evt.eventId}
+                        type="button"
                         onClick={() => setOffsetMs(Math.max(0, evt.timestamp - timeline.startTime))}
-                        className="rounded-[4px] border border-[var(--border-hairline)] p-2.5 font-mono text-xs cursor-pointer hover:bg-[var(--bg-subtle)]"
+                        className={`w-full rounded-[9px] border bg-[var(--bg-elevated)] p-3 text-left font-mono text-xs transition-[border-color,transform] hover:-translate-y-px hover:border-[var(--border-strong)] cursor-pointer ${
+                          level === "error"
+                            ? "border-[var(--status-error)]/30 border-l-2 border-l-[var(--status-error)]"
+                            : level === "warn"
+                              ? "border-[var(--status-warn)]/30 border-l-2 border-l-[var(--status-warn)]"
+                              : "border-[var(--border-hairline)]"
+                        }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <Badge tone={p.level === "error" ? "error" : p.level === "warn" ? "warn" : "neutral"}>
-                            <Terminal className="h-3 w-3" />
-                            {p.level}
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge tone={level === "error" ? "error" : level === "warn" ? "warn" : "neutral"}>
+                            <Terminal className="h-3 w-3" aria-hidden="true" />
+                            {level}
                           </Badge>
-                          <span className="text-[11px] text-[var(--text-secondary)]">
-                            {p.source ? `${p.source}:${p.line ?? 0}` : ""}
+                          <span className="truncate text-[10px] text-[var(--text-muted)]">
+                            +{formatDuration(Math.max(0, evt.timestamp - timeline.startTime))}
+                            {p.source ? ` · ${p.source}:${p.line ?? 0}` : ""}
                           </span>
                         </div>
-                        <p className="mt-1.5 break-words text-[var(--text-primary)]">{p.message}</p>
-                      </div>
+                        <p className="mt-2 break-words leading-relaxed text-[var(--text-primary)]">
+                          {p.message}
+                        </p>
+                      </button>
                     );
                   })
                 )}
