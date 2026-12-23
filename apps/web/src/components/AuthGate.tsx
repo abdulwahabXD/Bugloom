@@ -3,8 +3,15 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Badge, Button, Panel } from "@bugloom/ui";
+import { Badge, Button, PenUnderline, SquareFill } from "@bugloom/ui";
+import { ArrowRight, Check, Lock, ShieldCheck, Waypoints } from "lucide-react";
 import { BugloomMark } from "./Navbar";
+
+const panelPoints = [
+  { icon: Waypoints, text: "Sandboxed replay — scripts disabled, handlers stripped" },
+  { icon: ShieldCheck, text: "Inputs masked and secrets scrubbed before egress" },
+  { icon: Lock, text: "Write-only ingest keys and project-level isolation" },
+];
 
 export function AuthGate() {
   const router = useRouter();
@@ -60,99 +67,202 @@ export function AuthGate() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-subtle)] p-4">
-      <Panel className="w-full max-w-md p-6 sm:p-8 space-y-6">
+    <div className="grid min-h-screen bg-[var(--bg-canvas)] lg:grid-cols-12">
+      {/* Brand panel */}
+      <section className="relative isolate hidden flex-col justify-between overflow-hidden bg-[var(--bg-ink)] p-10 text-[var(--text-on-ink)] lg:col-span-5 lg:flex xl:p-14 grain">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 blueprint-grid opacity-80" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 -z-10 h-96 w-96 rounded-full bg-[var(--accent-coral)] opacity-20 blur-[110px]"
+        />
+
         <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold">
+          <Link href="/" className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.01em]">
             <BugloomMark />
-            <span>Bugloom Workspace</span>
+            <span>Bugloom</span>
           </Link>
-          <Badge tone="ice">Local / Self-Hosted</Badge>
+          <Link
+            href="/"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)]"
+          >
+            <PenUnderline>← Public site</PenUnderline>
+          </Link>
         </div>
 
-        <div className="space-y-1">
-          <h1 className="text-xl font-semibold text-[var(--text-primary)]">
-            {mode === "login" ? "Sign in to Bugloom" : "Create a developer account"}
-          </h1>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Manage projects, inspect session replays, and triage grouped errors.
-          </p>
+        <div className="space-y-7">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
+            <SquareFill active size={9} />
+            Workspace access
+          </span>
+          <h2 className="font-display text-5xl leading-[0.98] tracking-[-0.025em] xl:text-6xl">
+            Every bug has a story.
+            <span className="mt-1 block italic text-[var(--accent-coral)]">Replay the evidence.</span>
+          </h2>
+          <ul className="space-y-3">
+            {panelPoints.map((point) => {
+              const Icon = point.icon;
+              return (
+                <li key={point.text} className="flex items-start gap-3 text-[13px] leading-relaxed text-[var(--text-on-ink-muted)]">
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[var(--accent-signal)]">
+                    <Icon className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                  <span>{point.text}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        <form onSubmit={submit} className="space-y-3">
-          {mode === "register" && (
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
+          Local / self-hosted · MIT licensed
+        </p>
+      </section>
+
+      {/* Form panel */}
+      <section className="relative flex items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
+        <div className="w-full max-w-md">
+          <div className="mb-8 flex items-center justify-between lg:hidden">
+            <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <BugloomMark />
+              <span>Bugloom</span>
+            </Link>
+            <Badge tone="ice">Local / self-hosted</Badge>
+          </div>
+
+          <div className="mb-7 space-y-2">
+            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-coral)]">
+              <span className="h-px w-6 bg-[var(--accent-coral)]" aria-hidden="true" />
+              {mode === "login" ? "Welcome back" : "Create account"}
+            </p>
+            <h1 className="font-display text-4xl leading-[1.02] tracking-[-0.022em] text-[var(--text-primary)]">
+              {mode === "login" ? (
+                <>
+                  Sign in to{" "}
+                  <span className="italic text-[var(--accent-coral)]">Bugloom.</span>
+                </>
+              ) : (
+                <>
+                  Start your{" "}
+                  <span className="italic text-[var(--accent-coral)]">investigation.</span>
+                </>
+              )}
+            </h1>
+            <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              Manage projects, inspect session replays, and triage grouped errors.
+            </p>
+          </div>
+
+          <form onSubmit={submit} className="space-y-4">
+            {mode === "register" && (
+              <div>
+                <label htmlFor="auth-name" className="field-label">
+                  Name
+                </label>
+                <input
+                  id="auth-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Jane Developer"
+                  className="input"
+                />
+              </div>
+            )}
+
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
-                Name
+              <label htmlFor="auth-email" className="field-label">
+                Email
               </label>
               <input
-                type="text"
+                id="auth-email"
+                type="email"
                 required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Jane Developer"
-                className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="dev@company.com"
+                className="input"
               />
             </div>
-          )}
 
-          <div>
-            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="dev@company.com"
-              className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm"
-            />
+            <div>
+              <label htmlFor="auth-password" className="field-label">
+                Password
+              </label>
+              <input
+                id="auth-password"
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="input"
+              />
+            </div>
+
+            {error && (
+              <p
+                role="alert"
+                className="rounded-[7px] border border-[var(--status-error)]/30 bg-[var(--status-error)]/[0.08] px-3 py-2.5 text-xs text-[var(--status-error)]"
+              >
+                {error}
+              </p>
+            )}
+
+            <Button type="submit" size="lg" className="w-full" disabled={loading}>
+              {loading ? "Authenticating…" : mode === "login" ? "Sign in" : "Create account"}
+            </Button>
+          </form>
+
+          <div className="my-6 flex items-center gap-3">
+            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              or explore first
+            </span>
+            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
-              Password
-            </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm"
-            />
+          <button
+            type="button"
+            onClick={loginDemo}
+            disabled={loading}
+            className="group flex w-full items-center justify-between gap-3 rounded-[9px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3.5 text-left shadow-[var(--shadow-subtle)] transition-[border-color,transform] hover:-translate-y-px hover:border-[var(--accent-coral)] disabled:opacity-50 cursor-pointer"
+          >
+            <span>
+              <span className="block text-[13px] font-medium text-[var(--text-primary)]">
+                Continue with Synthetic Demo Account
+              </span>
+              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                Seeded project · 500 error · replayable session
+              </span>
+            </span>
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--accent-coral)] transition-transform group-hover:translate-x-0.5">
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </button>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <span>
+              {mode === "login" ? "Need an account?" : "Already have an account?"}{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode(mode === "login" ? "register" : "login");
+                  setError("");
+                }}
+                className="font-medium text-[var(--accent-coral)] hover:underline cursor-pointer"
+              >
+                {mode === "login" ? "Register" : "Sign in"}
+              </button>
+            </span>
+            <Badge tone="neutral">
+              <Check className="h-3 w-3" aria-hidden="true" />
+              No signup for demo
+            </Badge>
           </div>
-
-          {error && (
-            <p className="rounded-[4px] border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-[var(--status-error)]">
-              {error}
-            </p>
-          )}
-
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Authenticating..." : mode === "login" ? "Sign in" : "Create account"}
-          </Button>
-        </form>
-
-        <div className="border-t border-[var(--border-hairline)] pt-4 space-y-3">
-          <Button type="button" variant="secondary" className="w-full" onClick={loginDemo} disabled={loading}>
-            Continue with Synthetic Demo Account
-          </Button>
-
-          <p className="text-center text-xs text-[var(--text-secondary)]">
-            {mode === "login" ? "Need an account?" : "Already have an account?"}{" "}
-            <button
-              type="button"
-              onClick={() => setMode(mode === "login" ? "register" : "login")}
-              className="font-medium text-[var(--accent-coral)] hover:underline cursor-pointer"
-            >
-              {mode === "login" ? "Register" : "Sign in"}
-            </button>
-          </p>
         </div>
-      </Panel>
+      </section>
     </div>
   );
 }
