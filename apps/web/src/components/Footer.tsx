@@ -1,42 +1,121 @@
 import Link from "next/link";
+import { ArrowRelay, PenUnderline } from "@bugloom/ui";
 import { BugloomMark } from "./Navbar";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { href: "/features", label: "Capabilities" },
+      { href: "/#demo", label: "Interactive demo" },
+      { href: "/app", label: "Workspace" },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { href: "/docs", label: "Documentation" },
+      { href: "/docs#privacy", label: "Privacy controls" },
+      { href: "/changelog", label: "Changelog" },
+    ],
+  },
+  {
+    title: "Open Source",
+    links: [
+      { href: "/community", label: "Community" },
+      {
+        href: "https://github.com/abdulwahabXD/Bugloom",
+        label: "GitHub repository",
+        external: true,
+      },
+      { href: "/community", label: "Security reports" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-            <BugloomMark />
-            <span>Bugloom</span>
+    <footer className="relative isolate overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-ink)] text-[var(--text-on-ink)] grain">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 blueprint-grid opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 left-1/3 -z-10 h-80 w-[42rem] rounded-full bg-[var(--accent-coral)] opacity-[0.12] blur-[110px]"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-[-0.02em]"
+            >
+              <BugloomMark />
+              <span>Bugloom</span>
+            </Link>
+            <p className="max-w-sm font-display text-3xl leading-[1.08] tracking-[-0.015em] text-[var(--text-on-ink)]">
+              Every bug has a story.{" "}
+              <span className="italic text-[var(--accent-coral)]">Replay the evidence.</span>
+            </p>
+            <p className="max-w-sm text-xs leading-relaxed text-[var(--text-on-ink-muted)]">
+              Privacy-first browser session replay, error grouping, and sandboxed investigation for
+              teams that ship on evidence instead of guesses.
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-signal)] shadow-[0_0_10px_var(--accent-signal)]" />
+              MIT licensed · Self-hostable
+            </div>
           </div>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Every bug has a story. Capture it. Replay it. Resolve it.
-          </p>
+
+          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+            {columns.map((col) => (
+              <div key={col.title} className="space-y-3">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-on-ink-muted)]">
+                  {col.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={`${col.title}-${link.label}`}>
+                      {"external" in link && link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)]"
+                        >
+                          <PenUnderline>{link.label}</PenUnderline>
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-xs text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)]"
+                        >
+                          <PenUnderline>{link.label}</PenUnderline>
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <nav className="flex flex-wrap gap-6 text-xs text-[var(--text-secondary)]" aria-label="Footer">
-          <Link href="/features" className="hover:text-[var(--text-primary)]">
-            Features
-          </Link>
-          <Link href="/docs" className="hover:text-[var(--text-primary)]">
-            Documentation
-          </Link>
-          <Link href="/changelog" className="hover:text-[var(--text-primary)]">
-            Changelog
-          </Link>
-          <Link href="/community" className="hover:text-[var(--text-primary)]">
-            Community
-          </Link>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] text-[var(--text-on-ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono uppercase tracking-[0.12em]">
+            © 2026 Bugloom · Capture it. Replay it. Resolve it.
+          </p>
           <a
             href="https://github.com/abdulwahabXD/Bugloom"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[var(--text-primary)]"
+            className="font-mono text-[11px] text-[var(--text-on-ink)]"
           >
-            GitHub
+            <ArrowRelay>abdulwahabXD/Bugloom</ArrowRelay>
           </a>
-        </nav>
+        </div>
       </div>
     </footer>
   );
