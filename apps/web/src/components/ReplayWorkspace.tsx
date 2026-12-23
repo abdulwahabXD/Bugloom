@@ -8,7 +8,6 @@ import {
   Badge,
   Brackets,
   Button,
-  Panel,
   SelectionHop,
   SquareFill,
   ToSent,
@@ -252,24 +251,38 @@ export function ReplayWorkspace({
   ];
 
   return (
-    <Panel className="overflow-hidden">
+    <div className="overflow-hidden rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-panel)]">
       {/* Top Workspace Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-ink)] px-4 py-3 text-[var(--text-on-ink)] sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <SquareFill active={playing} />
-          <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
+            Evidence console
+          </span>
+          <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden="true" />
+          <span className="truncate font-mono text-xs font-medium text-[var(--text-on-ink)]">
             {sessionId}
           </span>
-          {isSyntheticDemo && <Badge tone="ice">SYNTHETIC DEMO</Badge>}
-          <Badge tone="ok">
-            <ShieldCheck className="h-3 w-3" />
-            Sandboxed DOM (scripts disabled)
+          {isSyntheticDemo && (
+            <Badge tone="ice" className="!border-white/10 !bg-white/[0.06]">
+              Synthetic demo
+            </Badge>
+          )}
+          <Badge tone="ok" className="!border-[var(--accent-signal)]/25 !bg-[var(--accent-signal-soft)]">
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            Script-disabled sandbox
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-xs text-[var(--text-secondary)]">
-            {formatDuration(offsetMs)} / {formatDuration(timeline.durationMs)}
+        <div className="flex items-center gap-3">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-on-ink-muted)] sm:inline">
+            {timeline.markers.length} markers · {timeline.events.length} events
+          </span>
+          <span className="rounded-[6px] border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] tabular text-[var(--text-on-ink)]">
+            {formatDuration(offsetMs)}{" "}
+            <span className="text-[var(--text-on-ink-muted)]">
+              / {formatDuration(timeline.durationMs)}
+            </span>
           </span>
         </div>
       </div>
@@ -278,14 +291,21 @@ export function ReplayWorkspace({
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Sandboxed Viewport & Timeline Controls */}
         <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] flex flex-col">
-          <div className="relative bg-[var(--bg-subtle)] p-4 sm:p-5 flex-1 min-h-[300px] flex flex-col justify-center">
+          <div className="relative flex min-h-[320px] flex-1 flex-col justify-center overflow-hidden bg-[var(--bg-subtle)] blueprint-dots p-4 sm:p-5">
             {snapshotHtml ? (
-              <div className="relative mx-auto w-full overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-white shadow-[var(--shadow-panel)]">
-                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-mono text-slate-500">
-                  <span className="truncate">
-                    {timeline.events[0]?.url || "https://recorded-session.local"}
-                  </span>
-                  <span>
+              <div className="relative mx-auto w-full overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-white shadow-[var(--shadow-panel)]">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[var(--bg-ink)] px-3 py-2 font-mono text-[10px] text-[var(--text-on-ink-muted)]">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex shrink-0 items-center gap-1" aria-hidden="true">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-warn)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" />
+                    </span>
+                    <span className="truncate text-[var(--text-on-ink)]">
+                      {timeline.events[0]?.url || "https://recorded-session.local"}
+                    </span>
+                  </div>
+                  <span className="shrink-0">
                     {sessionMeta.viewport?.width ?? 1280}×{sessionMeta.viewport?.height ?? 720}
                   </span>
                 </div>
@@ -293,28 +313,41 @@ export function ReplayWorkspace({
                   title={`Session replay ${sessionId}`}
                   sandbox="allow-same-origin"
                   srcDoc={snapshotHtml}
-                  className="h-[290px] w-full border-0 bg-white"
+                  className="h-[300px] w-full border-0 bg-white"
                 />
                 {activeMarker && (
-                  <div className="border-t border-slate-200 bg-slate-50 px-3 py-1.5 flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-700 truncate">
-                      Event @{formatDuration(activeMarker.offsetMs)}:{" "}
+                  <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 font-mono text-[11px]">
+                    <span className="truncate text-[var(--text-primary)]">
+                      <span className="text-[var(--text-muted)]">
+                        @{formatDuration(activeMarker.offsetMs)}
+                      </span>{" "}
                       <strong>{activeMarker.label}</strong>{" "}
-                      {activeMarker.detail ? `— ${activeMarker.detail}` : ""}
+                      {activeMarker.detail ? (
+                        <span className="text-[var(--text-secondary)]">— {activeMarker.detail}</span>
+                      ) : null}
                     </span>
-                    <Badge tone={activeMarker.kind === "error" || activeMarker.kind === "network_error" ? "error" : "neutral"}>
+                    <Badge
+                      tone={
+                        activeMarker.kind === "error" || activeMarker.kind === "network_error"
+                          ? "error"
+                          : activeMarker.kind === "console_error"
+                            ? "coral"
+                            : "neutral"
+                      }
+                    >
                       {activeMarker.kind}
                     </Badge>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex h-[280px] flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--border-strong)] p-6 text-center">
-                <p className="text-sm font-medium text-[var(--text-primary)]">
-                  No DOM snapshot recorded in this session
+              <div className="flex h-[300px] flex-col items-center justify-center rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 text-center">
+                <p className="font-display text-2xl tracking-[-0.015em] text-[var(--text-primary)]">
+                  No DOM snapshot in this session
                 </p>
-                <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                  Bugloom never invents missing browser states. Inspect recorded timeline, console, and network events on the right.
+                <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Bugloom never invents missing browser states. Inspect the recorded timeline, console,
+                  and network events in the inspector.
                 </p>
               </div>
             )}
@@ -698,6 +731,6 @@ export function ReplayWorkspace({
           </div>
         </div>
       </div>
-    </Panel>
+    </div>
   );
 }
