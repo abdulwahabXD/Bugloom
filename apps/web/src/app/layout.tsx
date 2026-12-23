@@ -24,9 +24,30 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://github.com/abdulwahabXD/Bugloom"),
   title: "Bugloom — Privacy-First Browser Session Replay & Bug Investigation",
   description:
     "Capture interactions, replay sessions, inspect errors and network failures, and resolve bugs with evidence.",
+  keywords: [
+    "session replay",
+    "bug investigation",
+    "privacy-first",
+    "rrweb",
+    "error monitoring",
+    "DOM replay",
+  ],
+  openGraph: {
+    title: "Bugloom — Every bug has a story. Replay the evidence.",
+    description:
+      "Privacy-first browser session replay, error grouping, and sandboxed investigation workspace.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bugloom — Replay the evidence.",
+    description:
+      "Privacy-first browser session replay and sandboxed bug investigation workspace.",
+  },
 };
 
 const themeBootScript = `(function(){try{var s=localStorage.getItem("bugloom-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
