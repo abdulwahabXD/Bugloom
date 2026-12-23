@@ -309,9 +309,14 @@ export function SelectionHop({
   return (
     <motion.span
       layoutId={layoutId}
-      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 36 }}
-      className={`absolute inset-0 rounded-[4px] bg-[var(--bg-ice-soft)] border border-[var(--border-strong)] -z-10 ${className}`}
-    />
+      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 38, mass: 0.6 }}
+      className={`absolute inset-0 -z-10 overflow-hidden rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-subtle)] ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-2 top-0 h-[2px] rounded-full bg-[var(--accent-coral)]/80"
+      />
+    </motion.span>
   );
 }
 
