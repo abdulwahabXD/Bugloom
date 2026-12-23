@@ -17,47 +17,50 @@ import {
   TracingLine,
 } from "@bugloom/ui";
 
-/**
- * Clean, interactive technical specification strip showing how Bugloom's
- * 11 micro-interactions operate in real developer workflows (copy, scrub, toggle, tab).
- */
+const tabContent = {
+  capture: {
+    title: "Event-based DOM & telemetry capture",
+    progress: 0.35,
+    description:
+      "rrweb snapshots and incremental mutations ride alongside console, fetch/XHR, click, navigation, and exception events in one ordered stream.",
+    snippet: `initBugloom({ sdkKey: "bl_ingest_...", maskAllInputs: true })`,
+  },
+  privacy: {
+    title: "In-browser secret & input redaction",
+    progress: 0.68,
+    description:
+      "Every input is masked before serialization, and tokens, keys, cards, and query secrets are scrubbed client-side and re-validated on ingest.",
+    snippet: `redactUrl("/pay?token=secret") // -> "/pay?token=%5BREDACTED%5D"`,
+  },
+  replay: {
+    title: "Sandboxed frame-by-frame investigation",
+    progress: 1,
+    description:
+      "Recorded DOM is reconstructed inside a script-disabled iframe, synchronized against timeline markers, console output, and network failures.",
+    snippet: `<iframe sandbox="allow-same-origin" srcDoc={sanitizedDom} />`,
+  },
+} as const;
+
+type TabKey = keyof typeof tabContent;
+
 export function InteractiveCraftStrip() {
-  const [activeTab, setActiveTab] = useState<"capture" | "privacy" | "replay">("capture");
+  const [activeTab, setActiveTab] = useState<TabKey>("capture");
   const [copied, setCopied] = useState(false);
   const [recording, setRecording] = useState(true);
-  const [faqOpen, setFaqOpen] = useState(false);
-
-  const tabContent = {
-    capture: {
-      title: "Event-Based DOM & Telemetry Capture",
-      progress: 0.35,
-      snippet: `initBugloom({ sdkKey: "bl_ingest_...", maskAllInputs: true })`,
-    },
-    privacy: {
-      title: "In-Browser Secret & Input Redaction",
-      progress: 0.68,
-      snippet: `redactUrl("/pay?token=secret") // -> "/pay?token=%5BREDACTED%5D"`,
-    },
-    replay: {
-      title: "Sandboxed Frame-by-Frame Investigation",
-      progress: 1,
-      snippet: `<iframe sandbox="allow-same-origin" srcDoc={sanitizedDom} />`,
-    },
-  };
 
   const current = tabContent[activeTab];
 
   return (
-    <Panel className="overflow-hidden border-[var(--border-strong)]">
+    <Panel className="overflow-hidden border-[var(--border-strong)] shadow-[var(--shadow-panel)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <SquareFill active={recording} />
-          <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            <LetterRoll text={current.title} active />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+            Interaction lab
           </span>
         </div>
 
-        <div className="flex items-center gap-1 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1">
+        <div className="flex items-center gap-1 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1">
           {(["capture", "privacy", "replay"] as const).map((tab) => {
             const selected = activeTab === tab;
             return (
@@ -65,11 +68,13 @@ export function InteractiveCraftStrip() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative z-10 px-2.5 py-1 font-mono text-[11px] capitalize cursor-pointer ${
-                  selected ? "text-[var(--text-primary)] font-semibold" : "text-[var(--text-secondary)]"
+                className={`relative isolate px-2.5 py-1.5 font-mono text-[11px] capitalize transition-colors cursor-pointer ${
+                  selected
+                    ? "font-semibold text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                {selected && <SelectionHop layoutId="craft-strip-hop" />}
+                {selected && <SelectionHop layoutId="craft-strip-hop" className="rounded-[4px]" />}
                 <Brackets active={selected}>{tab}</Brackets>
               </button>
             );
@@ -77,48 +82,57 @@ export function InteractiveCraftStrip() {
         </div>
       </div>
 
-      <TracingLine progress={current.progress} />
+      <TracingLine progress={current.progress} className="mx-0" />
 
-      <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <LiftAndTilt className="flex-1">
-          <div className="rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] overflow-x-auto">
-            {current.snippet}
+      <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:items-center">
+        <div className="space-y-3 lg:col-span-5">
+          <h3 className="font-display text-2xl leading-tight tracking-[-0.015em] text-[var(--text-primary)]">
+            <LetterRoll text={current.title} active />
+          </h3>
+          <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+            {current.description}
+          </p>
+        </div>
+
+        <div className="space-y-3 lg:col-span-7">
+          <LiftAndTilt>
+            <div className="overflow-x-auto rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-code)] px-4 py-3.5 font-mono text-[12px] text-[#d6dee8]">
+              {current.snippet}
+            </div>
+          </LiftAndTilt>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setRecording((r) => !r)}
+              aria-pressed={!recording}
+            >
+              <PlusToCross open={!recording} />
+              <span>{recording ? "Pause pulse" : "Resume pulse"}</span>
+            </Button>
+
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={() => {
+                navigator.clipboard?.writeText(current.snippet).catch(() => undefined);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              }}
+            >
+              <ToSent sent={copied} idleLabel="Copy snippet" sentLabel="Copied" />
+            </Button>
           </div>
-        </LiftAndTilt>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              setRecording((r) => !r);
-              setFaqOpen((o) => !o);
-            }}
-          >
-            <PlusToCross open={faqOpen} />
-            <span>{recording ? "Pause Pulse" : "Resume Pulse"}</span>
-          </Button>
-
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={() => {
-              navigator.clipboard?.writeText(current.snippet).catch(() => undefined);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1800);
-            }}
-          >
-            <ToSent sent={copied} idleLabel="Copy Snippet" sentLabel="Copied" />
-          </Button>
         </div>
       </div>
 
-      <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2.5 text-[11px] text-[var(--text-secondary)]">
         <span>
           <PenUnderline>Every interaction respects prefers-reduced-motion</PenUnderline>
         </span>
         <Badge tone="ice">
-          <ArrowRelay>11/11 UI Micro-Interactions Active</ArrowRelay>
+          <ArrowRelay>11/11 micro-interactions active</ArrowRelay>
         </Badge>
       </div>
     </Panel>
