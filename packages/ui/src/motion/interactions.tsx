@@ -112,16 +112,26 @@ export function SquareFill({
   const reduced = useReducedMotion();
   return (
     <span
-      className={`relative inline-flex items-center justify-center border border-[var(--border-strong)] overflow-hidden ${className}`}
-      style={{ width: size, height: size, borderRadius: 2 }}
+      className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <motion.span
-        className="absolute inset-0 bg-[var(--accent-coral)] origin-bottom"
-        initial={false}
-        animate={{ scaleY: active ? 1 : 0 }}
-        transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      />
+      {active && !reduced && (
+        <motion.span
+          className="absolute inset-0 rounded-[3px] bg-[var(--accent-coral)]"
+          initial={{ opacity: 0.5, scale: 1 }}
+          animate={{ opacity: 0, scale: 2.1 }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+        />
+      )}
+      <span className="relative inline-flex h-full w-full items-center justify-center overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
+        <motion.span
+          className="absolute inset-0 origin-bottom bg-gradient-to-t from-[var(--accent-coral)] to-[var(--accent-coral-hover)]"
+          initial={false}
+          animate={{ scaleY: active ? 1 : 0, opacity: active ? 1 : 0.4 }}
+          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 28 }}
+        />
+      </span>
     </span>
   );
 }
