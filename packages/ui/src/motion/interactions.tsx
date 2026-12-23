@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Plus } from "lucide-react";
 
 /** 1. ArrowRelay: Arrow shifts forward on hover to communicate navigation. */
@@ -76,17 +76,25 @@ export function LetterRoll({
   }
   return (
     <span className={`inline-flex overflow-hidden ${className}`} aria-label={text}>
-      {text.split("").map((char, idx) => (
-        <motion.span
-          key={`${idx}-${char}`}
-          aria-hidden="true"
-          className="inline-block"
-          animate={active ? { y: [0, -3, 0] } : { y: 0 }}
-          transition={{ duration: 0.28, delay: idx * 0.015, ease: "easeOut" }}
-        >
-          {char === " " ? "\u00A0" : char}
-        </motion.span>
-      ))}
+      <AnimatePresence mode="popLayout" initial={false}>
+        {text.split("").map((char, idx) => (
+          <motion.span
+            key={`${idx}-${char}`}
+            aria-hidden="true"
+            className="inline-block will-change-transform"
+            initial={active ? { y: "115%", opacity: 0, rotateX: -35 } : false}
+            animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+            exit={{ y: "-115%", opacity: 0, rotateX: 25 }}
+            transition={{
+              duration: 0.34,
+              delay: idx * 0.012,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </motion.span>
+        ))}
+      </AnimatePresence>
     </span>
   );
 }
