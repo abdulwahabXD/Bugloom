@@ -357,10 +357,14 @@ export function PenUnderline({
       <span>{children}</span>
       <motion.span
         aria-hidden="true"
-        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-coral)] origin-left"
+        className="absolute -bottom-1 left-0 right-0 h-[2px] origin-left rounded-full bg-[linear-gradient(90deg,var(--accent-coral),var(--accent-signal))]"
         variants={{
-          rest: { scaleX: 0 },
-          hover: { scaleX: 1, transition: { duration: 0.2, ease: "easeOut" } },
+          rest: { scaleX: 0, opacity: 0.4 },
+          hover: {
+            scaleX: 1,
+            opacity: 1,
+            transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+          },
         }}
       />
     </motion.span>
