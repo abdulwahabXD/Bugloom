@@ -148,18 +148,27 @@ export function TracingLine({
   const clamped = Math.max(0, Math.min(1, progress));
   return (
     <div
-      className={`relative h-[2px] w-full bg-[var(--border-hairline)] overflow-hidden ${className}`}
+      className={`relative h-[2px] w-full rounded-full bg-[var(--border-hairline)] ${className}`}
       role="progressbar"
       aria-valuenow={Math.round(clamped * 100)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(90deg,var(--border-strong)_0_1px,transparent_1px_48px)] opacity-60"
+      />
       <motion.div
-        className="absolute inset-y-0 left-0 bg-[var(--accent-coral)]"
+        className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,var(--accent-signal),var(--accent-coral))]"
         initial={false}
         animate={{ width: `${clamped * 100}%` }}
-        transition={reduced ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }}
-      />
+        transition={reduced ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute right-0 top-1/2 h-[7px] w-[7px] -translate-y-1/2 translate-x-1/2 rounded-full bg-[var(--accent-coral)] shadow-[0_0_10px_2px_var(--accent-coral)]"
+        />
+      </motion.div>
     </div>
   );
 }
