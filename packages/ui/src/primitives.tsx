@@ -98,7 +98,7 @@ export function Panel({
 }) {
   return (
     <div
-      className={`bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-subtle)] ${className}`}
+      className={`relative bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[10px] shadow-[var(--shadow-subtle)] before:pointer-events-none before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[var(--border-strong)] before:to-transparent before:opacity-60 ${className}`}
     >
       {children}
     </div>
