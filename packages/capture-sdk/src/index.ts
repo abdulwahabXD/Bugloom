@@ -447,7 +447,7 @@ export class BugloomClient {
       this: XMLHttpRequest,
       method: string,
       url: string | URL,
-      async = true,
+      async: boolean = true,
       username?: string | null,
       password?: string | null
     ) {
