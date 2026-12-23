@@ -197,6 +197,58 @@ export function ReplayWorkspace({
     }
   };
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.code === "Space") {
+        event.preventDefault();
+        if (offsetMs >= timeline.durationMs) setOffsetMs(0);
+        setPlaying((prev) => !prev);
+        return;
+      }
+      if (event.key === "j" || event.key === "J") {
+        const target = findAdjacentErrorMarker(timeline.markers, offsetMs, "next");
+        if (target) {
+          event.preventDefault();
+          setPlaying(false);
+          setOffsetMs(target.offsetMs);
+        }
+        return;
+      }
+      if (event.key === "k" || event.key === "K") {
+        const target = findAdjacentErrorMarker(timeline.markers, offsetMs, "prev");
+        if (target) {
+          event.preventDefault();
+          setPlaying(false);
+          setOffsetMs(target.offsetMs);
+        }
+        return;
+      }
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        setPlaying(false);
+        const step = Math.max(250, Math.round(timeline.durationMs * 0.05));
+        setOffsetMs((prev) =>
+          Math.min(
+            timeline.durationMs,
+            Math.max(0, prev + (event.key === "ArrowRight" ? step : -step))
+          )
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [offsetMs, timeline.durationMs, timeline.markers]);
+
   const handleSaveInvestigation = async () => {
     if (!projectId || readOnly) return;
     setSavingInv(true);
