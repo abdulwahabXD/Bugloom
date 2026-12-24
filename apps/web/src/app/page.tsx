@@ -365,7 +365,7 @@ export default function LandingPage() {
                           {cap.title}
                         </h3>
                         <p className="mt-3 flex-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                          {cap.body}
+                          {cap.body} <span className="text-[var(--accent-signal)]">signal</span>
                         </p>
                         <div className="mt-5 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                           <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-signal)]" aria-hidden="true" />
