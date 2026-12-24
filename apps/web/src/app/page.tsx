@@ -262,7 +262,7 @@ export default function LandingPage() {
             />
 
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              Synthetic dataset · real replay engine · missing states are never invented
+              Synthetic dataset · real replay engine · missing states are never invented · signal theme active
             </p>
           </div>
         </section>
