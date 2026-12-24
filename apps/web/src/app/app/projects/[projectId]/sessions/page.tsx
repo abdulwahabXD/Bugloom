@@ -45,7 +45,7 @@ export default async function ProjectSessionsPage({
           </p>
           <Link
             href="/docs#quickstart"
-            className="mt-5 inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-white"
+            className="mt-5 inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-signal)] px-4 text-xs font-medium text-white"
           >
             <ArrowRelay>Read the quick start</ArrowRelay>
           </Link>
@@ -61,7 +61,7 @@ export default async function ProjectSessionsPage({
                 className="group flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-subtle)] transition-[border-color,transform] hover:-translate-y-px hover:border-[var(--border-strong)] sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--accent-coral)] transition-colors group-hover:border-[var(--accent-coral)] sm:inline-flex">
+                  <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--accent-signal)] transition-colors group-hover:border-[var(--accent-signal)] sm:inline-flex">
                     <span className="ml-0.5 inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-current" />
                   </span>
                   <div className="min-w-0 space-y-1">
@@ -86,7 +86,7 @@ export default async function ProjectSessionsPage({
                   <span className="text-[var(--text-secondary)]">
                     {session.eventCount} events · {formatDuration(Math.max(0, dur))}
                   </span>
-                  <span className="ml-1 hidden font-medium text-[var(--accent-coral)] sm:inline">
+                  <span className="ml-1 hidden font-medium text-[var(--accent-signal)] sm:inline">
                     <ArrowRelay>Replay</ArrowRelay>
                   </span>
                 </div>
