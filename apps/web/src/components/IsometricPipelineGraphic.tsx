@@ -75,7 +75,7 @@ export function IsometricPipelineGraphic() {
               <stop offset="100%" stopColor="var(--bg-canvas)" />
             </linearGradient>
             <linearGradient id="bugloom-node-coral" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="var(--accent-coral-soft)" />
+              <stop offset="0%" stopColor="var(--accent-signal-soft)" />
               <stop offset="100%" stopColor="var(--bg-canvas)" />
             </linearGradient>
           </defs>
@@ -85,9 +85,9 @@ export function IsometricPipelineGraphic() {
           {/* Connection rails */}
           <g fill="none" strokeLinecap="round">
             <path d="M 225 118 L 305 118" stroke="var(--border-strong)" strokeWidth="1" />
-            <path d="M 225 118 L 305 118" stroke="var(--text-primary)" strokeWidth="1.6" strokeDasharray="2 8" className="animate-[bugloom-dash_1.4s_linear_infinite] motion-reduce:animate-none" />
+            <path d="M 225 118 L 305 118" stroke="var(--accent-signal)" strokeWidth="1.6" strokeDasharray="2 8" className="animate-[bugloom-dash_1.4s_linear_infinite] motion-reduce:animate-none" />
             <path d="M 455 118 L 535 118" stroke="var(--border-strong)" strokeWidth="1" />
-            <path d="M 455 118 L 535 118" stroke="var(--accent-coral)" strokeWidth="1.8" strokeDasharray="2 8" className="animate-[bugloom-dash_1.1s_linear_infinite] motion-reduce:animate-none" />
+            <path d="M 455 118 L 535 118" stroke="var(--accent-signal)" strokeWidth="1.8" strokeDasharray="2 8" className="animate-[bugloom-dash_1.1s_linear_infinite] motion-reduce:animate-none" />
           </g>
 
           {!reduced && (
@@ -169,7 +169,7 @@ export function IsometricPipelineGraphic() {
       <div className="relative grid gap-px border-t border-[var(--border-hairline)] bg-[var(--border-hairline)] sm:grid-cols-3">
         {stages.map((stage) => (
           <div key={stage.tag} className="bg-[var(--bg-elevated)] px-4 py-3 sm:px-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-coral)]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-signal)]">
               {stage.caption}
             </p>
             <p className="mt-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
