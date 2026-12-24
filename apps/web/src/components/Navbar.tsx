@@ -32,7 +32,7 @@ export function BugloomMark({ className = "" }: { className?: string }) {
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <circle cx="17.5" cy="14.25" r="2.35" fill="#FF6B4A" />
+      <circle cx="17.5" cy="14.25" r="2.35" fill="#06D6A0" />
     </svg>
   );
 }
@@ -121,7 +121,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
