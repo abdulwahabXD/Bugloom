@@ -334,14 +334,14 @@ export default function LandingPage() {
                 title={
                   <>
                     Precision debugging,{" "}
-                    <span className="italic text-[var(--accent-coral)]">not decorative dashboards.</span>
+                    <span className="italic text-[var(--accent-signal)]">not decorative dashboards.</span>
                   </>
                 }
                 description="Every module turns an ambiguous user report into reproducible, privacy-safe engineering evidence."
                 action={
                   <Link
                     href="/features"
-                    className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
+                    className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-signal)]"
                   >
                     <ArrowRelay>Explore all features</ArrowRelay>
                   </Link>
