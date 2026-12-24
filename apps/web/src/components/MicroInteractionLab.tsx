@@ -35,7 +35,9 @@ function Tile({
         <span className="text-[var(--text-secondary)]">{name}</span>
       </div>
       <div className="flex flex-1 items-center justify-center">{children}</div>
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">{hint}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              {hint} · reduced-motion safe
+            </p>
     </div>
   );
 }
