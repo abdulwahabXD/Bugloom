@@ -481,7 +481,7 @@ export default function LandingPage() {
           />
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-on-ink-muted)]">
-              Start with evidence
+              Start with evidence. Deep forensic noir theme · all micro-interactions are reduced-motion aware.
             </p>
             <h2 className="mt-4 font-display text-4xl leading-[0.98] tracking-[-0.025em] sm:text-6xl">
               Open the workspace.
