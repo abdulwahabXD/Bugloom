@@ -8,6 +8,8 @@
   /* Light mode surface tokens */
   --bg-subtle-light: #f8fafc;
   --bg-elevated-light: #f1f5f9;
+
+  /* Deep forensic noir — primary canvas */
   --bg-subtle: #111827;
   --bg-elevated: #1a2335;
   --bg-ink: #0d0f14;
@@ -132,53 +134,13 @@
   --shadow-panel: 0 20px 40px -20px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.05);
   --shadow-glow: 0 0 0 1px rgba(15, 118, 110, 0.08), 0 24px 80px -20px rgba(15, 118, 110, 0.2);
 }
-  --bg-subtle: #0c1628;
-  --bg-elevated: #13203f;
-  --bg-ink: #0a0d12;
-  --bg-ink-2: #11192e;
-  --bg-code: #0c121e;
-  --bg-ice: #15304f;
-  --bg-ice-soft: #1c456e;
 
-  --text-primary: #eef2f3;
-  --text-secondary: #8892a5;
-  --text-muted: #5a6b7d;
-  --text-on-ink: #111827;
-  --text-on-ink-muted: #718096;
-
-  --accent-coral: #ff4d6f;
-  --accent-coral-hover: #ff6b8a;
-  --accent-coral-soft: rgba(255, 77, 111, 0.14);
-  --accent-signal: #0ae5c2;
-  --accent-signal-soft: rgba(10, 229, 194, 0.14);
-  --accent-ice: #14b8e;
-
-  --border-hairline: rgba(0, 0, 0, 0.3);
-  --border-strong: rgba(0, 0, 0, 0.4);
-  --grid-line: rgba(0, 0, 0, 0.35);
-  --grid-line-strong: rgba(0, 0, 0, 0.48);
-
-  --status-ok: #059669;
-  --status-warn: #d97706;
-  --status-error: #dc2626;
-
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-panel: 0 28px 70px -34px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
-  --shadow-glow: 0 0 0 1px rgba(10, 229, 194, 0.22), 0 28px 80px -28px rgba(10, 229, 194, 0.42);
+/* Theme transition */
+html {
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 /* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
