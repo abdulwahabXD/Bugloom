@@ -356,7 +356,7 @@ export default function LandingPage() {
                     <SpotlightCard className="h-full rounded-[12px]">
                       <article className="relative flex h-full flex-col rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-subtle)] sm:p-6">
                         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-                          <span className="text-[var(--accent-coral)]">{cap.tag}</span>
+                          <span className="text-[var(--accent-signal)]">{cap.tag}</span>
                           <span className="text-[var(--text-muted)]">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
@@ -368,7 +368,7 @@ export default function LandingPage() {
                           {cap.body}
                         </p>
                         <div className="mt-5 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-coral)]" aria-hidden="true" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-signal)]" aria-hidden="true" />
                           Verified in source &amp; tests
                         </div>
                       </article>
@@ -384,7 +384,7 @@ export default function LandingPage() {
         <section className="relative overflow-hidden bg-[var(--bg-canvas)] py-16 sm:py-24">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-1/4 h-96 w-96 rounded-full bg-[var(--accent-signal)] opacity-[0.07] blur-[110px]"
+            className="pointer-events-none absolute right-0 top-1/4 h-96 w-96 rounded-full bg-[var(--accent-signal)] opacity-[0.05] blur-[130px]"
           />
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="space-y-6 lg:col-span-4">
