@@ -308,7 +308,7 @@ export default function LandingPage() {
             <Reveal delay={0.05} className="space-y-5 pt-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-coral)]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-signal)]">
                     Micro-interactions
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl tracking-[-0.015em] text-[var(--text-primary)]">
@@ -316,7 +316,7 @@ export default function LandingPage() {
                   </h3>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                  Try them below · reduced-motion aware
+                  Try them below · reduced-motion safe · all 11 motions
                 </span>
               </div>
               <MicroInteractionLab />
