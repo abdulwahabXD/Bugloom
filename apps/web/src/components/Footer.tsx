@@ -42,7 +42,7 @@ export function Footer() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/3 -z-10 h-80 w-[42rem] rounded-full bg-[var(--accent-coral)] opacity-[0.12] blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 left-1/3 -z-10 h-80 w-[42rem] rounded-full bg-[var(--accent-signal)] opacity-[0.12] blur-[110px]"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -57,7 +57,7 @@ export function Footer() {
             </Link>
             <p className="max-w-sm font-display text-3xl leading-[1.08] tracking-[-0.015em] text-[var(--text-on-ink)]">
               Every bug has a story.{" "}
-              <span className="italic text-[var(--accent-coral)]">Replay the evidence.</span>
+              <span className="italic text-[var(--accent-signal)]">Replay the evidence.</span>
             </p>
             <p className="max-w-sm text-xs leading-relaxed text-[var(--text-on-ink-muted)]">
               Privacy-first browser session replay, error grouping, and sandboxed investigation for
