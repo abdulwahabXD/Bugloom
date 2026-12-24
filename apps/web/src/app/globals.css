@@ -38,8 +38,8 @@
   }
 
   ::selection {
-    background: var(--accent-coral);
-    color: #fff;
+    background: var(--accent-signal);
+    color: var(--bg-canvas);
   }
 
   * {
