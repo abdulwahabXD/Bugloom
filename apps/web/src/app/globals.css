@@ -146,10 +146,26 @@
   }
 
   .text-gradient-signal {
-    background: linear-gradient(100deg, var(--accent-coral), #ff9a6b 55%, var(--accent-signal));
+    background: linear-gradient(100deg, var(--accent-signal), var(--accent-coral) 55%, #ff9a6b);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .bg-subtle-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.15;
+  }
+
+  .bg-code-overlay {
+    background-image:
+      linear-gradient(var(--bg-ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-ink) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
   }
 
   .input {
