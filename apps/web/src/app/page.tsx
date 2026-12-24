@@ -290,7 +290,7 @@ export default function LandingPage() {
                 title={
                   <>
                     Capture, scrub,{" "}
-                    <span className="italic text-[var(--accent-coral)]">replay.</span>
+                    <span className="italic text-[var(--accent-signal)]">replay.</span>
                   </>
                 }
                 description="Move your pointer across the live pipeline to see how Bugloom captures, redacts, and reconstructs browser evidence without leaving the client exposed."
@@ -489,7 +489,7 @@ export default function LandingPage() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[var(--text-on-ink-muted)]">
               A seeded synthetic investigation is ready. No signup required — jump straight into
-              the sandboxed replay, timeline markers, and grouped errors.
+              the sandboxed replay, timeline markers, and grouped errors. All inputs masked by default · reduced-motion safe.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
