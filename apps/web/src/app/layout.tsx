@@ -67,7 +67,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-signal)] selection:text-[var(--text-on-ink)]">
-        <CursorRing className="pointer-events-none" />
+        <CursorRing />
         {children}
       </body>
     </html>

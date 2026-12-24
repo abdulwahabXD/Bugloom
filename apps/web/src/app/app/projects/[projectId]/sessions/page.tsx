@@ -41,7 +41,7 @@ export default async function ProjectSessionsPage({
           <p className="font-display text-2xl text-[var(--text-primary)]">No sessions recorded yet.</p>
           <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[var(--text-secondary)]">
             Initialize <code className="font-mono text-[var(--text-primary)]">@bugloom/capture-sdk</code>{" "}
-            with your project's write-only key to start capturing sessions.
+            with your project&apos;s write-only key to start capturing sessions.
           </p>
           <Link
             href="/docs#quickstart"
