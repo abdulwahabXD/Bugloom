@@ -35,7 +35,7 @@ function Tile({
         <span className="text-[var(--text-secondary)]">{name}</span>
       </div>
       <div className="flex flex-1 items-center justify-center">{children}</div>
-      <p className="font-mono text-[10px] text-[var(--text-muted)]">{hint}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">{hint}</p>
     </div>
   );
 }
@@ -162,9 +162,9 @@ export function MicroInteractionLab() {
 
       <Tile index="11" name="Cursor ring" hint="Magnetic ring tracks interactive targets">
         <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-          <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--accent-coral)]">
-            <span className="absolute inset-0 rounded-full border border-[var(--accent-coral)] opacity-30 animate-[bugloom-float_2.4s_ease-in-out_infinite] motion-reduce:animate-none" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" />
+          <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--accent-signal)]">
+            <span className="absolute inset-0 rounded-full border border-[var(--accent-signal)] opacity-30 animate-[bugloom-float_2.4s_ease-in-out_infinite] motion-reduce:animate-none" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-signal)]" />
           </span>
           <span>
             <MousePointer className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
