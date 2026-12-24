@@ -152,6 +152,18 @@
     color: transparent;
   }
 
+  .hover-bg-signal {
+    &:hover {
+      background-color: var(--accent-signal-soft);
+    }
+  }
+
+  .hover-text-signal {
+    &:hover {
+      color: var(--accent-signal);
+    }
+  }
+
   .bg-subtle-grid {
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),

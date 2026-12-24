@@ -477,7 +477,7 @@ export default function LandingPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-coral)] opacity-[0.16] blur-[120px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-signal)] opacity-[0.16] blur-[120px]"
           />
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-on-ink-muted)]">
@@ -485,7 +485,7 @@ export default function LandingPage() {
             </p>
             <h2 className="mt-4 font-display text-4xl leading-[0.98] tracking-[-0.025em] sm:text-6xl">
               Open the workspace.
-              <span className="block italic text-[var(--accent-coral)]">Replay the truth.</span>
+              <span className="block italic text-[var(--accent-signal)]">Replay the truth.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[var(--text-on-ink-muted)]">
               A seeded synthetic investigation is ready. No signup required — jump straight into
@@ -494,7 +494,7 @@ export default function LandingPage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/app"
-                className="inline-flex h-12 items-center rounded-[8px] bg-[var(--accent-coral)] px-6 text-sm font-medium text-white shadow-[0_18px_40px_-18px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
+                className="inline-flex h-12 items-center rounded-[8px] bg-[var(--accent-signal)] px-6 text-sm font-medium text-white shadow-[0_18px_40px_-18px_var(--accent-signal)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-signal-soft)]"
               >
                 <ArrowRelay>Open workspace</ArrowRelay>
               </Link>
