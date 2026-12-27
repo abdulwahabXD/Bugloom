@@ -23,6 +23,7 @@
     font-family: var(--font-body);
     font-feature-settings: "cv11", "ss01";
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   code,
