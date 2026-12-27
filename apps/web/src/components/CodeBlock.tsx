@@ -40,7 +40,7 @@ export function CodeBlock({
           <ToSent sent={copied} idleLabel="Copy" sentLabel="Copied" />
         </Button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.75] text-[#d6dee8] sm:p-5">
+      <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.75] text-[var(--text-code)] sm:p-5">
         <code>{code}</code>
       </pre>
     </div>

@@ -119,7 +119,7 @@ export function IntegrationSnippet() {
         <span className="truncate text-[var(--text-on-ink)]">{current.install}</span>
       </div>
 
-      <pre className="overflow-x-auto bg-[var(--bg-code)] p-4 font-mono text-[12px] leading-[1.7] text-[#d6dee8] sm:p-5">
+      <pre className="overflow-x-auto bg-[var(--bg-code)] p-4 font-mono text-[12px] leading-[1.7] text-[var(--text-code)] sm:p-5">
         <code>{current.code}</code>
       </pre>
 

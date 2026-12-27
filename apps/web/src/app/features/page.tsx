@@ -224,7 +224,7 @@ export default function FeaturesPage() {
                   <Terminal className="h-3.5 w-3.5 text-[var(--accent-signal)]" aria-hidden="true" />
                   replay-frame.tsx
                 </div>
-                <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-[1.75] text-[#d6dee8]">
+                <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-[1.75] text-[var(--text-code)]">
                   <code>{sandboxCode}</code>
                 </pre>
               </div>

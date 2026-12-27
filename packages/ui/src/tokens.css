@@ -24,6 +24,7 @@
   --text-muted: #5a6b7d;
   --text-on-ink: #f1f5f9;
   --text-on-ink-muted: #a0aec0;
+  --text-code: #d6dee8;
 
   /* Ink-surface border/overlay utilities (overridden per theme) */
   --ink-border: rgba(255, 255, 255, 0.1);
@@ -78,6 +79,7 @@
   --text-muted: #5a6b7d;
   --text-on-ink: #eef2f3;
   --text-on-ink-muted: #8b96a8;
+  --text-code: #d6dee8;
 
   --ink-border: rgba(255, 255, 255, 0.1);
   --ink-overlay: rgba(255, 255, 255, 0.05);
@@ -120,6 +122,7 @@
   --text-muted: #94a3b8;
   --text-on-ink: #0f0f0f;
   --text-on-ink-muted: #64748b;
+  --text-code: #334155;
 
   /* Ink-surface border/overlay utilities on white ink panels */
   --ink-border: rgba(0, 0, 0, 0.1);

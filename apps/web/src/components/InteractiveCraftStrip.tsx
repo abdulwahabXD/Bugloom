@@ -96,7 +96,7 @@ export function InteractiveCraftStrip() {
 
         <div className="space-y-3 lg:col-span-7">
           <LiftAndTilt>
-            <div className="overflow-x-auto rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-code)] px-4 py-3.5 font-mono text-[12px] text-[#d6dee8]">
+            <div className="overflow-x-auto rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-code)] px-4 py-3.5 font-mono text-[12px] text-[var(--text-code)]">
               {current.snippet}
             </div>
           </LiftAndTilt>
