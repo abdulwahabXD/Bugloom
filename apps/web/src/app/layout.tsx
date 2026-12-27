@@ -75,6 +75,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        {/* Default to system preference when JavaScript is disabled. */}
+        <noscript>
+          <style>{`:root{color-scheme:light dark}[data-theme="dark"]{color-scheme:dark}`}</style>
+        </noscript>
       </head>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-signal)] selection:text-[var(--text-on-ink)]">
         <CursorRing />
