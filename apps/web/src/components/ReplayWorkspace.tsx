@@ -317,7 +317,7 @@ export function ReplayWorkspace({
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
             Evidence console
           </span>
-          <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden="true" />
+          <span className="hidden h-3 w-px bg-[var(--ink-border)] sm:block" aria-hidden="true" />
           <span className="truncate font-mono text-xs font-medium text-[var(--text-on-ink)]">
             {sessionId}
           </span>
