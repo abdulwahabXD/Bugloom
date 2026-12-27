@@ -53,6 +53,11 @@
     border: 2px solid transparent;
     background-clip: content-box;
   }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+    background-clip: content-box;
+  }
 }
 
 @layer utilities {
