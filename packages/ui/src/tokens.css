@@ -1,26 +1,23 @@
 :root {
   color-scheme: light dark;
 
-  /* Deep forensic noir — primary canvas */
-  --bg-canvas: #0a0e17;
-
-  /* Deep forensic noir — primary canvas */
-  --bg-subtle: #111827;
-  --bg-elevated: #1a2335;
-  --bg-ink: #0d0f14;
-  --bg-ink-2: #141b2a;
-  --bg-code: #0d1117;
-  --bg-ice: #1e3a5f;
-  --bg-ice-soft: #24456e;
+  /* Deep forensic noir — primary canvas (mirrors [data-theme="dark"]) */
+  --bg-canvas: #050c15;
+  --bg-subtle: #0c1628;
+  --bg-elevated: #13203f;
+  --bg-ink: #070b12;
+  --bg-ink-2: #11192e;
+  --bg-code: #0c121e;
+  --bg-ice: #15304f;
+  --bg-ice-soft: #1c456e;
 
   /* Ink — elevated contrast */
-  --text-primary: #f1f5f9;
-  --text-secondary: #a0aec0;
+  --text-primary: #eef2f3;
+  --text-secondary: #9aa6b8;
   --text-muted: #7a8aa0;
-  --text-on-ink: #f1f5f9;
-  --text-on-ink-muted: #a0aec0;
+  --text-on-ink: #eef2f3;
+  --text-on-ink-muted: #8b96a8;
   --text-code: #d6dee8;
-  /* Text placed on saturated accent fills (coral / signal / status) */
   --text-on-accent: #050c15;
 
   /* Ink-surface border/overlay utilities (overridden per theme) */
@@ -28,30 +25,30 @@
   --ink-overlay: rgba(255, 255, 255, 0.05);
 
   /* Accents — electric cyan & coral */
-  --accent-coral: #ff2d61;
-  --accent-coral-hover: #e6255c;
-  --accent-coral-soft: rgba(255, 45, 97, 0.12);
-  --accent-signal: #06d6a0;
-  --accent-signal-hover: #0ae5c2;
-  --accent-signal-soft: rgba(6, 214, 160, 0.13);
-  --accent-ice: #0893d6;
+  --accent-coral: #ff6680;
+  --accent-coral-hover: #ff8ca0;
+  --accent-coral-soft: rgba(255, 102, 128, 0.14);
+  --accent-signal: #0ae5c2;
+  --accent-signal-hover: #3ef0d6;
+  --accent-signal-soft: rgba(10, 229, 194, 0.14);
+  --accent-ice: #14b8e6;
 
   /* Lines & Grid — subtle electric */
-  --border-hairline: #1e3a5f;
-  --border-strong: #0f172a;
-  --grid-line: rgba(0, 0, 0, 0.3);
-  --grid-line-strong: rgba(0, 0, 0, 0.45);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --grid-line-strong: rgba(255, 255, 255, 0.12);
 
   /* Status */
   --status-ok: #10b981;
   --status-warn: #f59e0b;
-  --status-error: #f05252;
+  --status-error: #f87171;
   --text-code-danger: #ffb4a4;
 
   /* Elevation — neon glow */
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-panel: 0 20px 40px -20px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.2);
-  --shadow-glow: 0 0 0 1px rgba(6, 214, 160, 0.18), 0 24px 80px -20px rgba(6, 214, 160, 0.35);
+  --shadow-panel: 0 28px 70px -34px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+  --shadow-glow: 0 0 0 1px rgba(10, 229, 194, 0.22), 0 28px 80px -28px rgba(10, 229, 194, 0.42);
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -83,9 +80,9 @@
   --ink-border: rgba(255, 255, 255, 0.1);
   --ink-overlay: rgba(255, 255, 255, 0.05);
 
-  --accent-coral: #ff4d6f;
-  --accent-coral-hover: #ff6b8a;
-  --accent-coral-soft: rgba(255, 77, 111, 0.14);
+  --accent-coral: #ff6680;
+  --accent-coral-hover: #ff8ca0;
+  --accent-coral-soft: rgba(255, 102, 128, 0.14);
   --accent-signal: #0ae5c2;
   --accent-signal-hover: #3ef0d6;
   --accent-signal-soft: rgba(10, 229, 194, 0.14);
@@ -98,7 +95,7 @@
 
   --status-ok: #10b981;
   --status-warn: #f59e0b;
-  --status-error: #f05252;
+  --status-error: #f87171;
   --text-code-danger: #ffb4a4;
 
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -130,9 +127,9 @@
   --ink-border: rgba(0, 0, 0, 0.1);
   --ink-overlay: rgba(0, 0, 0, 0.04);
 
-  --accent-coral: #d81b4c;
-  --accent-coral-hover: #c81e4a;
-  --accent-coral-soft: rgba(216, 27, 76, 0.1);
+  --accent-coral: #be123c;
+  --accent-coral-hover: #a81338;
+  --accent-coral-soft: rgba(190, 18, 60, 0.1);
   --accent-signal: #0f766e;
   --accent-signal-hover: #0d6b63;
   --accent-signal-soft: rgba(15, 118, 110, 0.12);
@@ -143,8 +140,8 @@
   --grid-line: rgba(0, 0, 0, 0.15);
   --grid-line-strong: rgba(0, 0, 0, 0.3);
 
-  --status-ok: #047857;
-  --status-warn: #b45309;
+  --status-ok: #065f46;
+  --status-warn: #92400e;
   --status-error: #b91c1c;
   --text-code-danger: #b91c1c;
 

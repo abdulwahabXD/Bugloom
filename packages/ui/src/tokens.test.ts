@@ -64,7 +64,7 @@ describe("design tokens", () => {
   });
 
   it("defines theme-aware ink surface tokens in both themes", () => {
-    for (const key of ["--ink-border", "--ink-overlay", "--text-code"]) {
+    for (const key of ["--ink-border", "--ink-overlay", "--text-code", "--text-on-accent"]) {
       expect(dark[key], `dark ${key}`).toBeDefined();
       expect(light[key], `light ${key}`).toBeDefined();
     }
@@ -99,6 +99,44 @@ describe("design tokens", () => {
       ];
       for (const [fg, bg, label] of pairs) {
         expect(contrast(theme[fg]!, theme[bg]!), `${name} ${label} (${theme[fg]} on ${theme[bg]})`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("mirrors the dark palette in :root so the pre-paint default matches dark", () => {
+    const shared = Object.keys(dark).filter((k) => k in root);
+    // Every colour token the dark block overrides should equal the :root fallback.
+    for (const key of shared) {
+      if (key.startsWith("--radius")) continue;
+      expect(root[key], `root ${key}`).toBe(dark[key]);
+    }
+  });
+
+  it("keeps badge text readable on its translucent soft background", () => {
+    function blend(hex: string, alpha: number, behind: string): string {
+      const f = hex.replace("#", "");
+      const b = behind.replace("#", "");
+      const mix = (i: number) =>
+        Math.round(parseInt(f.slice(i, i + 2), 16) * alpha + parseInt(b.slice(i, i + 2), 16) * (1 - alpha));
+      return "#" + mix(0).toString(16).padStart(2, "0") + mix(2).toString(16).padStart(2, "0") + mix(4).toString(16).padStart(2, "0");
+    }
+    function alphaOf(value: string): number {
+      const m = value.match(/rgba?\([^)]*?,\s*([0-9.]+)\)/);
+      return m ? parseFloat(m[1]) : 1;
+    }
+    for (const [name, theme] of Object.entries({ dark, light })) {
+      // [text token, tint token, tint alpha] — mirrors the Badge tones in primitives.tsx.
+      const badges: Array<[string, string, number]> = [
+        ["--accent-coral", "--accent-coral", alphaOf(theme["--accent-coral-soft"]!)],
+        ["--status-ok", "--accent-signal", alphaOf(theme["--accent-signal-soft"]!)],
+        ["--status-warn", "--status-warn", 0.1],
+        ["--status-error", "--status-error", 0.1],
+      ];
+      for (const [fg, tint, alpha] of badges) {
+        for (const surface of ["--bg-canvas", "--bg-elevated"]) {
+          const bg = blend(theme[tint]!, alpha, theme[surface]!);
+          expect(contrast(theme[fg]!, bg), `${name} ${fg} badge on ${surface}`).toBeGreaterThanOrEqual(4.5);
+        }
       }
     }
   });
