@@ -99,9 +99,11 @@ export function AppShell({ user, children }: AppShellProps) {
                 transition={
                   reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38 }
                 }
-                className="absolute inset-0 -z-10 rounded-[7px] border border-white/10 bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                className="absolute inset-0 -z-10 rounded-[7px] border-2 border-white/10 bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
               >
-                <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--accent-signal)]" />
+                <span
+                  className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--accent-signal)]"
+                />
               </motion.span>
             )}
             <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[var(--accent-coral)]" : ""}`} />

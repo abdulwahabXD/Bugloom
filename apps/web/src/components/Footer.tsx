@@ -42,7 +42,7 @@ export function Footer() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/3 -z-10 h-80 w-[42rem] rounded-full bg-[var(--accent-signal)] opacity-[0.12] blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 left-1/3 -z-10 h-80 w-[42rem] rounded-full bg-[var(--accent-signal)] opacity-[0.08] blur-[80px]"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

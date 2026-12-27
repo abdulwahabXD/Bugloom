@@ -73,7 +73,7 @@ export function AuthGate() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 blueprint-grid opacity-80" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 -z-10 h-96 w-96 rounded-full bg-[var(--accent-coral)] opacity-20 blur-[110px]"
+          className="pointer-events-none absolute -bottom-24 -left-24 -z-10 h-96 w-96 rounded-full bg-[var(--accent-coral)] opacity-15 blur-[80px]"
         />
 
         <div className="flex items-center justify-between">
