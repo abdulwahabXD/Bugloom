@@ -80,7 +80,7 @@ export default function RootLayout({
           <style>{`:root{color-scheme:light dark}[data-theme="dark"]{color-scheme:dark}`}</style>
         </noscript>
       </head>
-      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-signal)] selection:text-[var(--text-on-ink)]">
+      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-signal)] selection:text-[var(--text-on-accent)]">
         <CursorRing />
         {children}
       </body>
