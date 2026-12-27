@@ -49,6 +49,20 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      // Only follow system when the user has not made an explicit choice.
+      if (window.localStorage.getItem("bugloom-theme")) return;
+      const next = e.matches;
+      setDark(next);
+      document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+      document.documentElement.style.colorScheme = next ? "dark" : "light";
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
@@ -56,6 +70,7 @@ export function Navbar() {
     const next = !dark;
     setDark(next);
     document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+    document.documentElement.style.colorScheme = next ? "dark" : "light";
     window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
   };
 
@@ -121,6 +136,8 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={dark}
+            title={dark ? "Light mode" : "Dark mode"}
             className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
