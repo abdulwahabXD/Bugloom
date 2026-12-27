@@ -45,7 +45,7 @@
   /* Status */
   --status-ok: #10b981;
   --status-warn: #f59e0b;
-  --status-error: #ef4444;
+  --status-error: #f05252;
   --text-code-danger: #ffb4a4;
 
   /* Elevation — neon glow */
@@ -98,7 +98,7 @@
 
   --status-ok: #10b981;
   --status-warn: #f59e0b;
-  --status-error: #ef4444;
+  --status-error: #f05252;
   --text-code-danger: #ffb4a4;
 
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -111,7 +111,7 @@
 
   --bg-canvas: #f8fafc;
   --bg-subtle: #f1f5f9;
-  --bg-elevated: #e2e8f0;
+  --bg-elevated: #f4f7fb;
   --bg-ink: #ffffff;
   --bg-ink-2: #f8fafc;
   --bg-code: #f1f5f9;
