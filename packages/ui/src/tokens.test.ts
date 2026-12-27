@@ -75,6 +75,10 @@ describe("design tokens", () => {
       const pairs: Array<[string, string, string]> = [
         ["--text-primary", "--bg-canvas", "primary text"],
         ["--text-secondary", "--bg-canvas", "secondary text"],
+        ["--text-secondary", "--bg-elevated", "secondary text on elevated"],
+        ["--text-muted", "--bg-canvas", "muted text"],
+        ["--text-muted", "--bg-elevated", "muted text on elevated"],
+        ["--text-on-ink-muted", "--bg-code", "muted text on code"],
         ["--accent-coral", "--bg-canvas", "coral accent"],
         ["--accent-signal", "--bg-canvas", "signal accent"],
         ["--status-ok", "--bg-canvas", "status ok"],
