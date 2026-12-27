@@ -322,7 +322,7 @@ export function ReplayWorkspace({
             {sessionId}
           </span>
           {isSyntheticDemo && (
-            <Badge tone="ice" className="!border-white/10 !bg-white/[0.06]">
+            <Badge tone="ice" className="!border-[var(--ink-border)] !bg-[var(--ink-overlay)]">
               Synthetic demo
             </Badge>
           )}
@@ -336,7 +336,7 @@ export function ReplayWorkspace({
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-on-ink-muted)] sm:inline">
             {timeline.markers.length} markers · {timeline.events.length} events
           </span>
-          <span className="rounded-[6px] border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] tabular text-[var(--text-on-ink)]">
+          <span className="rounded-[6px] border border-[var(--ink-border)] bg-[var(--ink-overlay)] px-2.5 py-1 font-mono text-[11px] tabular text-[var(--text-on-ink)]">
             {formatDuration(offsetMs)}{" "}
             <span className="text-[var(--text-on-ink-muted)]">
               / {formatDuration(timeline.durationMs)}
@@ -352,7 +352,7 @@ export function ReplayWorkspace({
           <div className="relative flex min-h-[320px] flex-1 flex-col justify-center overflow-hidden bg-[var(--bg-subtle)] blueprint-dots p-4 sm:p-5">
             {snapshotHtml ? (
               <div className="relative mx-auto w-full overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-white shadow-[var(--shadow-panel)]">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[var(--bg-ink)] px-3 py-2 font-mono text-[10px] text-[var(--text-on-ink-muted)]">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--ink-border)] bg-[var(--bg-ink)] px-3 py-2 font-mono text-[10px] text-[var(--text-on-ink-muted)]">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="flex shrink-0 items-center gap-1" aria-hidden="true">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" />
