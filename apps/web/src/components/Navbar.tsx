@@ -74,6 +74,18 @@ export function Navbar() {
     window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
   };
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "t" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
+      toggleTheme();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dark]);
+
   const navItems = [
     { href: "/features", label: "Features" },
     { href: "/docs", label: "Docs" },
@@ -137,7 +149,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={dark}
-            title={dark ? "Light mode" : "Dark mode"}
+            title={dark ? "Light mode (T)" : "Dark mode (T)"}
             className="relative inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-signal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
           >
             <AnimatePresence mode="wait" initial={false}>
