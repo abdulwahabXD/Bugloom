@@ -32,6 +32,18 @@ export function useTheme() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // Keep tabs in sync when another tab toggles the theme.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY) return;
+      const next = e.newValue === "dark";
+      setDark(next);
+      applyTheme(next);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   const toggleTheme = useCallback(() => {
     setDark((prev) => {
       const next = !prev;
