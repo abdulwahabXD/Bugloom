@@ -23,6 +23,21 @@ It combines four interconnected pieces in a single TypeScript monorepo:
 3. **`@bugloom/web`** — Next.js App Router platform featuring a public site with an interactive synthetic demo, project management, write-only SDK keys, sandboxed iframe replay, grouped error issues, investigation notes, and expiring/revocable share links.
 4. **`apps/extension`** — Manifest V3 companion browser extension for arming capture on active tabs with default input masking.
 
+### Monorepo Packages
+
+| Package | Purpose |
+| --- | --- |
+| `packages/capture-sdk` | Browser recorder: DOM snapshots + console/network/navigation/exception events |
+| `packages/event-schema` | Zod schemas for ingest payloads and stored events |
+| `packages/privacy` | Input masking, URL/header/token redaction utilities |
+| `packages/shared` | Error fingerprinting and normalization helpers |
+| `packages/replay-engine` | Timeline builder, playback state reducer, HTML sanitizer |
+| `packages/ui` | Shared React primitives, motion interactions, and design tokens |
+| `packages/react` | React bindings for capture |
+| `packages/nextjs` | Next.js integration helpers |
+| `apps/web` | Next.js platform (public site + workspace + ingestion API) |
+| `apps/extension` | Chrome MV3 capture extension |
+
 ---
 
 ## Key Capabilities
@@ -32,6 +47,8 @@ It combines four interconnected pieces in a single TypeScript monorepo:
 - **Synchronized Investigation Workspace:** Inspect Replay, Timeline markers, Console logs, Network requests, Environment metadata, Investigation notes, and Resolution status in one view.
 - **Error Grouping & Fingerprinting (`@bugloom/shared`):** Normalizes dynamic numbers, UUIDs, and hex IDs in exception messages to group recurring errors into `open`, `investigating`, `resolved`, or `ignored` issues.
 - **Write-Only SDK Keys & Tenant Isolation:** Browser keys (`bl_ingest_...`) can only `POST` to `/api/v1/ingest` and cannot read session data.
+- **Light & Dark Themes:** A token-driven design system (`packages/ui/src/tokens.css`) powers both themes, with system `prefers-color-scheme` awareness, per-browser persistence, cross-tab sync, and a toggle in the navbar, workspace sidebar, and login screen (`T` to toggle).
+- **Accessibility:** Respects `prefers-reduced-motion` and `prefers-contrast: more`, with `focus-visible` outlines, ARIA-labelled controls, and 44px mobile touch targets.
 
 ---
 
@@ -89,6 +106,7 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), [docs/EVENT_SCHEMA.md](./doc
 ## Technology Stack
 
 - **Web & API:** [Next.js](https://nextjs.org/) (App Router), [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/)
+- **Design System:** CSS custom-property tokens for light/dark theming (`packages/ui/src/tokens.css`)
 - **Motion & Icons:** [Motion](https://motion.dev/), [Lucide](https://lucide.dev/)
 - **Recording:** [rrweb](https://www.rrweb.io/) (MIT)
 - **Validation & Testing:** [Zod](https://zod.dev/), [Vitest](https://vitest.dev/)
