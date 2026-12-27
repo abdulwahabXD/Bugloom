@@ -20,6 +20,21 @@ const root = extractBlock(":root");
 const dark = extractBlock('\\[data-theme="dark"\\]');
 const light = extractBlock('\\[data-theme="light"\\]');
 
+function relativeLuminance(hex: string): number {
+  const channel = (offset: number) => {
+    const c = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+
+function contrast(foreground: string, background: string): number {
+  const a = relativeLuminance(foreground);
+  const b = relativeLuminance(background);
+  const [hi, lo] = a > b ? [a, b] : [b, a];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 describe("design tokens", () => {
   it("defines light and dark theme blocks", () => {
     expect(Object.keys(dark).length).toBeGreaterThan(10);
@@ -52,6 +67,25 @@ describe("design tokens", () => {
     for (const key of ["--ink-border", "--ink-overlay", "--text-code"]) {
       expect(dark[key], `dark ${key}`).toBeDefined();
       expect(light[key], `light ${key}`).toBeDefined();
+    }
+  });
+
+  it("meets WCAG AA contrast for text and accent tokens in both themes", () => {
+    for (const [name, theme] of Object.entries({ dark, light })) {
+      const pairs: Array<[string, string, string]> = [
+        ["--text-primary", "--bg-canvas", "primary text"],
+        ["--text-secondary", "--bg-canvas", "secondary text"],
+        ["--accent-coral", "--bg-canvas", "coral accent"],
+        ["--accent-signal", "--bg-canvas", "signal accent"],
+        ["--status-ok", "--bg-canvas", "status ok"],
+        ["--status-warn", "--bg-canvas", "status warn"],
+        ["--status-error", "--bg-canvas", "status error"],
+        ["--text-on-ink", "--bg-ink", "text on ink"],
+        ["--text-code", "--bg-code", "code text"],
+      ];
+      for (const [fg, bg, label] of pairs) {
+        expect(contrast(theme[fg]!, theme[bg]!), `${name} ${label} (${theme[fg]} on ${theme[bg]})`).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 });
