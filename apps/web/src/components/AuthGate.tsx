@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Badge, Button, PenUnderline, SquareFill } from "@bugloom/ui";
 import { ArrowRight, Check, Lock, Moon, ShieldCheck, Sun, Waypoints } from "lucide-react";
 import { BugloomMark } from "./Navbar";
+import { useTheme } from "@/lib/useTheme";
 
 const panelPoints = [
   { icon: Waypoints, text: "Sandboxed replay — scripts disabled, handlers stripped" },
@@ -21,19 +22,7 @@ export function AuthGate() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    setDark(document.documentElement.getAttribute("data-theme") === "dark");
-  }, []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
-    document.documentElement.style.colorScheme = next ? "dark" : "light";
-    window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
-  };
+  const { dark, toggleTheme } = useTheme();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

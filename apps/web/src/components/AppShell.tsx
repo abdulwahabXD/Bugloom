@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -17,6 +17,7 @@ import {
   Sun,
 } from "lucide-react";
 import { BugloomMark } from "./Navbar";
+import { useTheme } from "@/lib/useTheme";
 
 interface AppShellProps {
   user: { id: string; email: string; name: string };
@@ -35,19 +36,7 @@ export function AppShell({ user, children }: AppShellProps) {
   const router = useRouter();
   const reduced = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    setDark(document.documentElement.getAttribute("data-theme") === "dark");
-  }, []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
-    document.documentElement.style.colorScheme = next ? "dark" : "light";
-    window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
-  };
+  const { dark, toggleTheme } = useTheme();
 
   const projectMatch = pathname.match(/^\/app\/projects\/([^/]+)/);
   const activeProjectId =

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRelay, PenUnderline, PlusToCross, SelectionHop } from "@bugloom/ui";
 import { Github, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/lib/useTheme";
 
 export function BugloomMark({ className = "" }: { className?: string }) {
   return (
@@ -40,39 +41,12 @@ export function BugloomMark({ className = "" }: { className?: string }) {
 export function Navbar() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
-  const [dark, setDark] = useState(false);
+  const { dark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    setDark(isDark);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      // Only follow system when the user has not made an explicit choice.
-      if (window.localStorage.getItem("bugloom-theme")) return;
-      const next = e.matches;
-      setDark(next);
-      document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
-      document.documentElement.style.colorScheme = next ? "dark" : "light";
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
-    document.documentElement.style.colorScheme = next ? "dark" : "light";
-    window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
-  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -84,7 +58,7 @@ export function Navbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [dark]);
+  }, [toggleTheme]);
 
   const navItems = [
     { href: "/features", label: "Features" },
