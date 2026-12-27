@@ -25,7 +25,7 @@ export function CodeBlock({
     <div
       className={`overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-code)] shadow-[var(--shadow-panel)] ${className}`}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--ink-border)] bg-[var(--ink-overlay)] px-4 py-2">
         <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[11px] text-[var(--text-on-ink-muted)]">
           <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--accent-signal)]" aria-hidden="true" />
           <span className="truncate">{filename ?? "snippet"}</span>
@@ -34,7 +34,7 @@ export function CodeBlock({
           size="sm"
           variant="ghost"
           onClick={copy}
-          className="h-7 border border-white/10 px-2 !text-[var(--text-on-ink-muted)] hover:!bg-white/10 hover:!text-[var(--text-on-ink)]"
+          className="h-7 border border-[var(--ink-border)] px-2 !text-[var(--text-on-ink-muted)] hover:!bg-[var(--ink-overlay)] hover:!text-[var(--text-on-ink)]"
         >
           <Copy className="h-3 w-3" aria-hidden="true" />
           <ToSent sent={copied} idleLabel="Copy" sentLabel="Copied" />
