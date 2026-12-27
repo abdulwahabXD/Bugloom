@@ -33,7 +33,7 @@ export function BugloomMark({ className = "" }: { className?: string }) {
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <circle cx="17.5" cy="14.25" r="2.35" fill="#06D6A0" />
+      <circle cx="17.5" cy="14.25" r="2.35" fill="var(--accent-signal)" />
     </svg>
   );
 }
