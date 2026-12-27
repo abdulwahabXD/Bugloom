@@ -117,8 +117,9 @@
   --accent-coral: #ff2d61;
   --accent-coral-hover: #e6255c;
   --accent-coral-soft: rgba(255, 45, 97, 0.12);
-  --accent-signal: #0f766e;
-  --accent-signal-soft: rgba(15, 118, 110, 0.13);
+  --accent-signal: #0e9f8e;
+  --accent-signal-hover: #0b8577;
+  --accent-signal-soft: rgba(14, 159, 142, 0.14);
   --accent-ice: #0893d6;
 
   --border-hairline: #e2e8f0;
