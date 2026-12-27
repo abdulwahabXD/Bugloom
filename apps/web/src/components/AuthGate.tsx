@@ -90,7 +90,7 @@ export function AuthGate() {
         </div>
 
         <div className="space-y-7">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--ink-border)] bg-[var(--ink-overlay)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-ink-muted)]">
             <SquareFill active size={9} />
             Workspace access
           </span>
@@ -103,7 +103,7 @@ export function AuthGate() {
               const Icon = point.icon;
               return (
                 <li key={point.text} className="flex items-start gap-3 text-[13px] leading-relaxed text-[var(--text-on-ink-muted)]">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[var(--accent-signal)]">
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--ink-border)] bg-[var(--ink-overlay)] text-[var(--accent-signal)]">
                     <Icon className="h-3 w-3" aria-hidden="true" />
                   </span>
                   <span>{point.text}</span>

@@ -63,7 +63,7 @@ export function Footer() {
               Privacy-first browser session replay, error grouping, and sandboxed investigation for
               teams that ship on evidence instead of guesses.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--ink-border)] bg-[var(--ink-overlay)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-signal)] shadow-[0_0_10px_var(--accent-signal)]" />
               MIT licensed · Self-hostable
             </div>
@@ -103,7 +103,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] text-[var(--text-on-ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--ink-border)] pt-6 text-[11px] text-[var(--text-on-ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono uppercase tracking-[0.12em]">
             © 2026 Bugloom · Capture it. Replay it. Resolve it.
           </p>
