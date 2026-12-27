@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Badge, Button, PenUnderline, SquareFill } from "@bugloom/ui";
-import { ArrowRight, Check, Lock, ShieldCheck, Waypoints } from "lucide-react";
+import { ArrowRight, Check, Lock, Moon, ShieldCheck, Sun, Waypoints } from "lucide-react";
 import { BugloomMark } from "./Navbar";
 
 const panelPoints = [
@@ -21,6 +21,19 @@ export function AuthGate() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.getAttribute("data-theme") === "dark");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+    document.documentElement.style.colorScheme = next ? "dark" : "light";
+    window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,12 +94,23 @@ export function AuthGate() {
             <BugloomMark />
             <span>Bugloom</span>
           </Link>
-          <Link
-            href="/"
-            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)]"
-          >
-            <PenUnderline>← Public site</PenUnderline>
-          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={dark}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--ink-border)] text-[var(--text-on-ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-on-ink)] cursor-pointer"
+            >
+              {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+            <Link
+              href="/"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)]"
+            >
+              <PenUnderline>← Public site</PenUnderline>
+            </Link>
+          </div>
         </div>
 
         <div className="space-y-7">
@@ -126,7 +150,18 @@ export function AuthGate() {
               <BugloomMark />
               <span>Bugloom</span>
             </Link>
-            <Badge tone="ice">Local / self-hosted</Badge>
+            <div className="flex items-center gap-2">
+              <Badge tone="ice">Local / self-hosted</Badge>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                aria-pressed={dark}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           <div className="mb-7 space-y-2">
