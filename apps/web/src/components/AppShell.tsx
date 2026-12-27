@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -10,9 +10,11 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
+  Moon,
   PlaySquare,
   Rocket,
   Settings,
+  Sun,
 } from "lucide-react";
 import { BugloomMark } from "./Navbar";
 
@@ -33,6 +35,19 @@ export function AppShell({ user, children }: AppShellProps) {
   const router = useRouter();
   const reduced = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.getAttribute("data-theme") === "dark");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+    document.documentElement.style.colorScheme = next ? "dark" : "light";
+    window.localStorage.setItem("bugloom-theme", next ? "dark" : "light");
+  };
 
   const projectMatch = pathname.match(/^\/app\/projects\/([^/]+)/);
   const activeProjectId =
@@ -203,14 +218,26 @@ export function AppShell({ user, children }: AppShellProps) {
               <Badge tone="neutral" className="!border-[var(--ink-border)] !bg-[var(--ink-overlay)] !text-[var(--text-on-ink-muted)]">
                 local store
               </Badge>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)] cursor-pointer"
-              >
-                <LogOut className="h-3 w-3" />
-                <span>Sign out</span>
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                  aria-pressed={dark}
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)] cursor-pointer"
+                >
+                  {dark ? <Sun className="h-3 w-3" /> : <Moon className="h-3 w-3" />}
+                  <span>{dark ? "Light" : "Dark"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)] transition-colors hover:text-[var(--text-on-ink)] cursor-pointer"
+                >
+                  <LogOut className="h-3 w-3" />
+                  <span>Sign out</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -254,14 +281,25 @@ export function AppShell({ user, children }: AppShellProps) {
                     {user.email}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--ink-border)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)]"
-                >
-                  <LogOut className="h-3 w-3" />
-                  Sign out
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                    className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--ink-border)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)]"
+                  >
+                    {dark ? <Sun className="h-3 w-3" /> : <Moon className="h-3 w-3" />}
+                    <span>{dark ? "Light" : "Dark"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--ink-border)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)]"
+                  >
+                    <LogOut className="h-3 w-3" />
+                    Sign out
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
