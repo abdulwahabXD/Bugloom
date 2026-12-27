@@ -138,7 +138,7 @@ export function Navbar() {
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={dark}
             title={dark ? "Light mode" : "Dark mode"}
-            className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="relative inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-signal)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-signal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
