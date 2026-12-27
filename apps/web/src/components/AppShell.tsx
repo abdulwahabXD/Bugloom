@@ -99,7 +99,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 transition={
                   reduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38 }
                 }
-                className="absolute inset-0 -z-10 rounded-[7px] border-2 border-white/10 bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                className="absolute inset-0 -z-10 rounded-[7px] border-2 border-[var(--ink-border)] bg-[var(--ink-overlay)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
               >
                 <span
                   className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--accent-signal)]"
@@ -143,19 +143,19 @@ export function AppShell({ user, children }: AppShellProps) {
 
       {/* Sidebar */}
       <aside className="relative hidden w-[264px] shrink-0 md:block">
-        <div className="sticky top-0 flex h-screen flex-col overflow-hidden border-r border-white/[0.07] bg-[var(--bg-ink)] text-[var(--text-on-ink)]">
+        <div className="sticky top-0 flex h-screen flex-col overflow-hidden border-r border-[var(--ink-border)] bg-[var(--bg-ink)] text-[var(--text-on-ink)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 blueprint-grid opacity-70"
           />
-          <div className="relative flex h-16 items-center justify-between border-b border-white/[0.07] px-5">
+          <div className="relative flex h-16 items-center justify-between border-b border-[var(--ink-border)] px-5">
             <Link href="/" className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.01em]">
               <BugloomMark />
               <span>Bugloom</span>
             </Link>
             <Link
               href="/"
-              className="rounded-[5px] border border-white/10 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)] transition-colors hover:border-white/25 hover:text-[var(--text-on-ink)]"
+              className="rounded-[5px] border border-[var(--ink-border)] px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-on-ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-on-ink)]"
             >
               Site ↗
             </Link>
@@ -187,8 +187,8 @@ export function AppShell({ user, children }: AppShellProps) {
             </div>
           </div>
 
-          <div className="relative border-t border-white/[0.07] p-3">
-            <div className="flex items-center gap-2.5 rounded-[9px] border border-white/[0.07] bg-white/[0.03] p-2.5">
+          <div className="relative border-t border-[var(--ink-border)] p-3">
+            <div className="flex items-center gap-2.5 rounded-[9px] border border-[var(--ink-border)] bg-[var(--ink-overlay)] p-2.5">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-coral)] font-mono text-[11px] font-semibold text-white">
                 {initials || "BL"}
               </span>
@@ -200,7 +200,7 @@ export function AppShell({ user, children }: AppShellProps) {
               </div>
             </div>
             <div className="mt-2 flex items-center justify-between px-1">
-              <Badge tone="neutral" className="!border-white/10 !bg-white/[0.04] !text-[var(--text-on-ink-muted)]">
+              <Badge tone="neutral" className="!border-[var(--ink-border)] !bg-[var(--ink-overlay)] !text-[var(--text-on-ink-muted)]">
                 local store
               </Badge>
               <button
@@ -247,7 +247,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 </p>
                 {renderNav(accountLinks)}
               </div>
-              <div className="flex items-center justify-between border-t border-white/10 pt-4">
+              <div className="flex items-center justify-between border-t border-[var(--ink-border)] pt-4">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-medium">{user.name}</p>
                   <p className="truncate font-mono text-[10px] text-[var(--text-on-ink-muted)]">
@@ -257,7 +257,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/10 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)]"
+                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--ink-border)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-on-ink-muted)]"
                 >
                   <LogOut className="h-3 w-3" />
                   Sign out
