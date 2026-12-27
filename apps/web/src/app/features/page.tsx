@@ -220,7 +220,7 @@ export default function FeaturesPage() {
 
             <div className="space-y-4 lg:col-span-7">
               <div className="overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-code)] shadow-[var(--shadow-panel)]">
-                <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 font-mono text-[11px] text-[var(--text-on-ink-muted)]">
+                <div className="flex items-center gap-2 border-b border-[var(--ink-border)] px-4 py-2 font-mono text-[11px] text-[var(--text-on-ink-muted)]">
                   <Terminal className="h-3.5 w-3.5 text-[var(--accent-signal)]" aria-hidden="true" />
                   replay-frame.tsx
                 </div>
