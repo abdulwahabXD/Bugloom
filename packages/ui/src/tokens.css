@@ -135,9 +135,17 @@
   --shadow-glow: 0 0 0 1px rgba(15, 118, 110, 0.08), 0 24px 80px -20px rgba(15, 118, 110, 0.2);
 }
 
-/* Theme transition */
+/* Theme transition — scoped to color properties only to avoid layout reflow.
+   FOUC prevention: the inline boot script sets data-theme + colorScheme before paint,
+   so no transition is triggered on initial load. Suppressed under reduced-motion. */
 html {
-  transition: color 0.3s ease, background-color 0.3s ease;
+  transition: color 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
 }
 
 /* Reduced motion */
