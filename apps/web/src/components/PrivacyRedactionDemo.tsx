@@ -79,7 +79,7 @@ export function PrivacyRedactionDemo() {
             <span className="text-[var(--status-error)]">before egress</span>
             <span className="text-[var(--text-on-ink-muted)]">raw input</span>
           </div>
-          <code className="block break-all font-mono text-[12px] leading-relaxed text-[#ffb4a4]">
+          <code className="block break-all font-mono text-[12px] leading-relaxed text-[var(--text-code-danger)]">
             {current.raw}
           </code>
         </div>
