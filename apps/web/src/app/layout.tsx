@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { CursorRing } from "@bugloom/ui";
 import "./globals.css";
@@ -50,7 +50,17 @@ export const metadata: Metadata = {
   },
 };
 
-const themeBootScript = `(function(){try{var s=localStorage.getItem("bugloom-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e17" },
+  ],
+  colorScheme: "light dark",
+};
+
+const themeBootScript = `(function(){try{var s=localStorage.getItem("bugloom-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var t=d?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";}})();`;
 
 export default function RootLayout({
   children,
