@@ -121,7 +121,7 @@ export function MicroInteractionLab() {
             setSent(true);
             setTimeout(() => setSent(false), 1600);
           }}
-          className="inline-flex h-9 items-center rounded-[6px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-white cursor-pointer"
+          className="inline-flex h-9 items-center rounded-[6px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-[var(--text-on-accent)] cursor-pointer"
         >
           <ToSent sent={sent} idleLabel="Copy evidence" sentLabel="Copied" />
         </button>

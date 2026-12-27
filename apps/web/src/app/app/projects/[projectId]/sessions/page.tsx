@@ -45,7 +45,7 @@ export default async function ProjectSessionsPage({
           </p>
           <Link
             href="/docs#quickstart"
-            className="mt-5 inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-signal)] px-4 text-xs font-medium text-white"
+            className="mt-5 inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-signal)] px-4 text-xs font-medium text-[var(--text-on-accent)]"
           >
             <ArrowRelay>Read the quick start</ArrowRelay>
           </Link>

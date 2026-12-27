@@ -69,7 +69,7 @@ export default async function ProjectDetailPage({
             </Link>
             <Link
               href={`/app/projects/${projectId}/settings`}
-              className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-white shadow-[0_14px_28px_-16px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
+              className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-[var(--text-on-accent)] shadow-[0_14px_28px_-16px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
             >
               <Settings className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               <ArrowRelay>Project settings</ArrowRelay>

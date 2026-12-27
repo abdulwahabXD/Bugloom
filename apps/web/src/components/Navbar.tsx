@@ -142,7 +142,7 @@ export function Navbar() {
 
           <Link
             href="/app"
-            className="hidden sm:inline-flex h-9 items-center rounded-[6px] bg-[var(--accent-coral)] px-3.5 text-xs font-medium text-white shadow-[0_10px_24px_-14px_var(--accent-coral)] transition-[background-color,transform] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
+            className="hidden sm:inline-flex h-9 items-center rounded-[6px] bg-[var(--accent-coral)] px-3.5 text-xs font-medium text-[var(--text-on-accent)] shadow-[0_10px_24px_-14px_var(--accent-coral)] transition-[background-color,transform] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
           >
             <ArrowRelay>Open Workspace</ArrowRelay>
           </Link>
@@ -202,7 +202,7 @@ export function Navbar() {
                 <Link
                   href="/app"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-10 w-full items-center justify-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-sm font-medium text-white"
+                  className="inline-flex h-10 w-full items-center justify-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-sm font-medium text-[var(--text-on-accent)]"
                 >
                   <ArrowRelay>Open Workspace</ArrowRelay>
                 </Link>

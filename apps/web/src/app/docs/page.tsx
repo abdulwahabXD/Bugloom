@@ -358,7 +358,7 @@ node scripts/check-sdk-size.mjs  # asserts core SDK gzip budget (<= 60 KB)`}
               </div>
               <Link
                 href="/app"
-                className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-white"
+                className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-[var(--text-on-accent)]"
               >
                 <ArrowRelay>Open workspace</ArrowRelay>
               </Link>

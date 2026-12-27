@@ -142,7 +142,7 @@ initBugloom({
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/app/projects/${created.project.id}`}
-                className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-white shadow-[0_14px_28px_-16px_var(--accent-coral)]"
+                className="inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-coral)] px-4 text-xs font-medium text-[var(--text-on-accent)] shadow-[0_14px_28px_-16px_var(--accent-coral)]"
               >
                 <ArrowRelay>Open project</ArrowRelay>
               </Link>

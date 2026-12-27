@@ -28,7 +28,7 @@ export default async function AccountSettingsPage() {
       <div className="grid gap-4 lg:grid-cols-12">
         <section className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-panel)] sm:p-6 lg:col-span-7">
           <div className="flex items-center gap-4 border-b border-[var(--border-hairline)] pb-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent-coral)] font-mono text-sm font-semibold text-white shadow-[0_12px_24px_-12px_var(--accent-coral)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent-coral)] font-mono text-sm font-semibold text-[var(--text-on-accent)] shadow-[0_12px_24px_-12px_var(--accent-coral)]">
               {initials || "BL"}
             </span>
             <div className="min-w-0">

@@ -193,7 +193,7 @@ export function AppShell({ user, children }: AppShellProps) {
 
           <div className="relative border-t border-[var(--ink-border)] p-3">
             <div className="flex items-center gap-2.5 rounded-[9px] border border-[var(--ink-border)] bg-[var(--ink-overlay)] p-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-coral)] font-mono text-[11px] font-semibold text-white">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-coral)] font-mono text-[11px] font-semibold text-[var(--text-on-accent)]">
                 {initials || "BL"}
               </span>
               <div className="min-w-0 flex-1">

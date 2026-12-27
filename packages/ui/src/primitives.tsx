@@ -19,13 +19,13 @@ export function Button({
 
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
     primary:
-      "bg-[var(--accent-coral)] text-white border border-[var(--accent-coral)] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-14px_var(--accent-coral)] hover:bg-[var(--accent-coral-hover)] hover:border-[var(--accent-coral-hover)] hover:-translate-y-px",
+      "bg-[var(--accent-coral)] text-[var(--text-on-accent)] border border-[var(--accent-coral)] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_10px_24px_-14px_var(--accent-coral)] hover:bg-[var(--accent-coral-hover)] hover:border-[var(--accent-coral-hover)] hover:-translate-y-px",
     secondary:
       "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-[var(--shadow-subtle)] hover:border-[var(--text-primary)] hover:-translate-y-px",
     ghost:
       "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent",
     danger:
-      "bg-[var(--status-error)] text-white border border-[var(--status-error)] hover:opacity-92 hover:-translate-y-px",
+      "bg-[var(--status-error)] text-[var(--text-on-accent)] border border-[var(--status-error)] hover:opacity-92 hover:-translate-y-px",
   };
 
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {

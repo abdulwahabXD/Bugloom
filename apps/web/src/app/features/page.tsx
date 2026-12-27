@@ -117,7 +117,7 @@ export default function FeaturesPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/app"
-                className="inline-flex h-11 items-center rounded-[8px] bg-[var(--accent-coral)] px-5 text-sm font-medium text-white shadow-[0_16px_32px_-18px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
+                className="inline-flex h-11 items-center rounded-[8px] bg-[var(--accent-coral)] px-5 text-sm font-medium text-[var(--text-on-accent)] shadow-[0_16px_32px_-18px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
               >
                 <ArrowRelay>Try the workspace</ArrowRelay>
               </Link>
@@ -248,7 +248,7 @@ export default function FeaturesPage() {
               </div>
               <Link
                 href="/app"
-                className="inline-flex h-11 items-center rounded-[8px] bg-[var(--accent-coral)] px-5 text-sm font-medium text-white shadow-[0_16px_32px_-18px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
+                className="inline-flex h-11 items-center rounded-[8px] bg-[var(--accent-coral)] px-5 text-sm font-medium text-[var(--text-on-accent)] shadow-[0_16px_32px_-18px_var(--accent-coral)] transition-[transform,background-color] hover:-translate-y-px hover:bg-[var(--accent-coral-hover)]"
               >
                 <ArrowRelay>Open workspace</ArrowRelay>
               </Link>
