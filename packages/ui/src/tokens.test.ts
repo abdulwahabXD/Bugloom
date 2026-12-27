@@ -86,6 +86,11 @@ describe("design tokens", () => {
         ["--status-error", "--bg-canvas", "status error"],
         ["--text-on-ink", "--bg-ink", "text on ink"],
         ["--text-code", "--bg-code", "code text"],
+        ["--text-on-accent", "--accent-coral", "text on coral fill"],
+        ["--text-on-accent", "--accent-coral-hover", "text on coral hover fill"],
+        ["--text-on-accent", "--accent-signal", "text on signal fill"],
+        ["--text-on-accent", "--accent-signal-hover", "text on signal hover fill"],
+        ["--text-on-accent", "--status-error", "text on error fill"],
       ];
       for (const [fg, bg, label] of pairs) {
         expect(contrast(theme[fg]!, theme[bg]!), `${name} ${label} (${theme[fg]} on ${theme[bg]})`).toBeGreaterThanOrEqual(4.5);

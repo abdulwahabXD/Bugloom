@@ -20,6 +20,8 @@
   --text-on-ink: #f1f5f9;
   --text-on-ink-muted: #a0aec0;
   --text-code: #d6dee8;
+  /* Text placed on saturated accent fills (coral / signal / status) */
+  --text-on-accent: #050c15;
 
   /* Ink-surface border/overlay utilities (overridden per theme) */
   --ink-border: rgba(255, 255, 255, 0.1);
@@ -76,6 +78,7 @@
   --text-on-ink: #eef2f3;
   --text-on-ink-muted: #8b96a8;
   --text-code: #d6dee8;
+  --text-on-accent: #050c15;
 
   --ink-border: rgba(255, 255, 255, 0.1);
   --ink-overlay: rgba(255, 255, 255, 0.05);
@@ -84,6 +87,7 @@
   --accent-coral-hover: #ff6b8a;
   --accent-coral-soft: rgba(255, 77, 111, 0.14);
   --accent-signal: #0ae5c2;
+  --accent-signal-hover: #3ef0d6;
   --accent-signal-soft: rgba(10, 229, 194, 0.14);
   --accent-ice: #14b8e6;
 
@@ -120,6 +124,7 @@
   --text-on-ink: #0f0f0f;
   --text-on-ink-muted: #556377;
   --text-code: #334155;
+  --text-on-accent: #ffffff;
 
   /* Ink-surface border/overlay utilities on white ink panels */
   --ink-border: rgba(0, 0, 0, 0.1);
