@@ -177,3 +177,19 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* High-contrast preference — strengthen borders and muted text. */
+@media (prefers-contrast: more) {
+  [data-theme="dark"] {
+    --text-secondary: #c3ccd9;
+    --text-muted: #9aa7b8;
+    --border-hairline: rgba(255, 255, 255, 0.28);
+    --border-strong: rgba(255, 255, 255, 0.5);
+  }
+  [data-theme="light"] {
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-hairline: #94a3b8;
+    --border-strong: #475569;
+  }
+}
