@@ -48,6 +48,16 @@ const releaseGroups = [
       "Expiring, revocable, password-capable share links",
     ],
   },
+  {
+    tone: "ok" as const,
+    tag: "Design",
+    items: [
+      "Light and dark themes with system color-scheme awareness and cross-tab sync",
+      "Theme toggle in the public navbar, workspace sidebar and login screen (T to toggle)",
+      "Theme-aware ink-surface and code tokens so panels stay legible in both modes",
+      "prefers-reduced-motion, prefers-contrast and focus-visible accessibility support",
+    ],
+  },
 ];
 
 export default function ChangelogPage() {
