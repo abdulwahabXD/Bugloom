@@ -500,7 +500,7 @@ export default function LandingPage() {
               </Link>
               <Link
                 href="/docs"
-                className="inline-flex h-12 items-center rounded-[8px] border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-[var(--text-on-ink)] transition-colors hover:border-white/35"
+                className="inline-flex h-12 items-center rounded-[8px] border border-[var(--ink-border)] bg-[var(--ink-overlay)] px-5 text-sm font-medium text-[var(--text-on-ink)] transition-colors hover:border-[var(--border-strong)]"
               >
                 Read the docs
               </Link>
