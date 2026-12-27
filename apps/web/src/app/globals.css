@@ -102,9 +102,11 @@
   }
 
   .glass {
+    /* Fallback for browsers without color-mix() */
+    background: var(--bg-canvas);
     background: color-mix(in srgb, var(--bg-canvas) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(1.25);
     -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
   }
 
   .spotlight-card {
